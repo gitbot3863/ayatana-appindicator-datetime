@@ -1,0 +1,319 @@
+# Ukrainian translations for PACKAGE package.
+# Copyright (C) 2017 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2017.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-10-10 23:55+0200\n"
+"PO-Revision-Date: 2022-09-15 22:17+0000\n"
+"Last-Translator: Sergii Horichenko <m@sgg.im>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/ayatana-"
+"indicators/datetime-applet/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 4.14.1-dev\n"
+
+#. Translators, please edit/rearrange these strftime(3) tokens to suit your locale!
+#. Format string for the day on the first menuitem in the datetime indicator.
+#. This format string gives the full weekday, date, month, and year.
+#. en_US example: "%A, %B %e %Y" --> Saturday, October 31 2020"
+#. en_GB example: "%A, %e %B %Y" --> Saturday, 31 October 2020"
+#: src/menu.cpp:337
+msgid "%A, %e %B %Y"
+msgstr "%A, %e %B %Y"
+
+#. add the 'Add Event…' menuitem
+#: src/menu.cpp:438
+msgid "Add Event…"
+msgstr "Додати подію…"
+
+#: src/menu.cpp:448
+msgid "Clock"
+msgstr "Годинник"
+
+#: src/menu.cpp:500
+msgid "Time and Date Settings…"
+msgstr "Налаштування часу і дати…"
+
+#: src/menu.cpp:555
+msgid "Date and Time"
+msgstr "Дата і час"
+
+#: src/menu.cpp:564
+msgid "Time & date settings, quick calendar access"
+msgstr "Налаштування часу та дати, швидкий доступ до календаря"
+
+#: src/menu.cpp:613
+msgid "Time and Date"
+msgstr "Час і дата"
+
+#: src/menu.cpp:618
+#, c-format
+msgid "%s (has alarms)"
+msgstr "%s (будильник)"
+
+#. * strftime(3) format for abbreviated weekday,
+#. hours, minutes in a 12h locale; e.g. Wed, 2:00 PM
+#: src/snap.cpp:147
+msgid "%a, %l:%M %p"
+msgstr "%a, %l:%M %p"
+
+#. * A strftime(3) format for abbreviated weekday,
+#. hours, minutes in a 24h locale; e.g. Wed, 14:00
+#: src/snap.cpp:151
+msgid "%a, %H:%M"
+msgstr "%a, %H:%M"
+
+#: src/snap.cpp:157
+#, c-format
+msgid "Alarm %s"
+msgstr "Будильник %s"
+
+#: src/snap.cpp:159
+#, c-format
+msgid "Event %s"
+msgstr "Подія %s"
+
+#: src/snap.cpp:168 src/snap.cpp:172
+msgid "OK"
+msgstr "OK"
+
+#: src/snap.cpp:169
+msgid "Snooze"
+msgstr "Відкласти"
+
+#~ msgid "The calendar's default sound file."
+#~ msgstr "Типовий звуковий файл для календаря."
+
+#~ msgid ""
+#~ "If a calendar or reminder event doesn't specify its own sound file, this "
+#~ "file will be used as the fallback sound."
+#~ msgstr ""
+#~ "Якщо подія календаря або нагадування не вказує на власний звуковий файл, "
+#~ "в якості звуку буде використовуватися цей файл."
+
+#~ msgid "%l:%M:%S %p"
+#~ msgstr "%l:%M:%S %p"
+
+#~ msgid "%l:%M %p"
+#~ msgstr "%H:%M"
+
+#~ msgid "%H:%M:%S"
+#~ msgstr "%H:%M:%S"
+
+#~ msgid "%H:%M"
+#~ msgstr "%H:%M"
+
+#~ msgid "%a %b %e %Y"
+#~ msgstr "%a, %e %b %Y"
+
+#~ msgid "%a %b %e"
+#~ msgstr "%a, %e %b"
+
+#, c-format
+#~ msgid "%a"
+#~ msgstr "%a"
+
+#~ msgid "%b %e %Y"
+#~ msgstr "%e %b %Y"
+
+#~ msgid "%b %e"
+#~ msgstr "%e %b"
+
+#~ msgid "%Y"
+#~ msgstr "%Y"
+
+#~ msgid "Today"
+#~ msgstr "Сьогодні"
+
+#~ msgid "Tomorrow"
+#~ msgstr "Завтра"
+
+#, c-format
+#~ msgid "%A"
+#~ msgstr "%A"
+
+#~ msgid "%a %d %b"
+#~ msgstr "%a %d %b"
+
+#~ msgid "Tomorrow %l:%M %p"
+#~ msgstr "Завтра %l:%M %p"
+
+#~ msgid "%a %l:%M %p"
+#~ msgstr "%a %l:%M %p"
+
+#~ msgid "%a %d %b %l:%M %p"
+#~ msgstr "%a, %d %b %l:%M %p"
+
+#~ msgid "Tomorrow %H:%M"
+#~ msgstr "Завтра %H:%M"
+
+#~ msgid "%a %H:%M"
+#~ msgstr "%a %H:%M"
+
+#~ msgid "%a %d %b %H:%M"
+#~ msgstr "%,a %d %b %H:%M"
+
+#~ msgid "Show the clock in the panel"
+#~ msgstr "Показати годинник на панелі"
+
+#~ msgid "Controls whether the clock indicator appears in the panel or not."
+#~ msgstr "Контролює, чи відображається на панелі індикатор годинника чи ні."
+
+#~ msgid "What the time format should be"
+#~ msgstr "Який формат часу повинен бути"
+
+#~ msgid ""
+#~ "Controls the time format that is displayed in the indicator. For almost "
+#~ "all users this should be the default for their locale. If you think the "
+#~ "setting is wrong for your locale please join or talk to the translation "
+#~ "team for your language. If you just want something different you can "
+#~ "adjust this to be either 12 or 24 time. Or, you can use a custom format "
+#~ "string and set the custom-time-format setting."
+#~ msgstr ""
+#~ "Контролює формат часу, який відображається в індикаторі. Для майже всіх "
+#~ "користувачів це має бути за замовчуванням до їх локалізації. Якщо ви "
+#~ "вважаєте, що неправильне налаштування вашого мовного коду, будь ласка, "
+#~ "приєднайтеся до вашої мови або поговоріть з командою перекладу. Якщо ви "
+#~ "просто хочете чогось іншого, ви можете налаштувати час як 12 або 24. Або "
+#~ "ви можете використовувати спеціальну строку форматування та встановити "
+#~ "custom-time-format setting."
+
+#~ msgid "The format string passed to strftime"
+#~ msgstr "Рядок формату переданий в strftime"
+
+#~ msgid ""
+#~ "The format of the time and/or date that is visible on the panel when "
+#~ "using the indicator. For most users this will be a set of predefined "
+#~ "values as determined by the configuration utility, but advanced users can "
+#~ "change it to anything strftime can accept. Look at the man page on "
+#~ "strftime for more information."
+#~ msgstr ""
+#~ "Формат часу та/або дати, видимий на панелі під час використання "
+#~ "індикатора. Для більшості користувачів це буде набором заздалегідь "
+#~ "визначених значень, як це визначається утилітою конфігурації, але "
+#~ "досвідчені користувачі можуть змінювати його в будь-який момент, який "
+#~ "може прийняти strftime. Подивіться на сторінку man на strftime для "
+#~ "отримання додаткової інформації."
+
+#~ msgid "Show the number of seconds in the indicator"
+#~ msgstr "Показати кількість секунд у індикаторі"
+
+#~ msgid ""
+#~ "Makes the datetime indicator show the number of seconds in the indicator. "
+#~ "It's important to note that this will cause additional battery drain as "
+#~ "the time will update 60 times as often, so it is not recommended. Also, "
+#~ "this setting will be ignored if the time-format value is set to custom."
+#~ msgstr ""
+#~ "Робить так, що індикатор дати і часу показує кількість секунд. Важливо "
+#~ "відзначити, що це призведе до додаткової розрядки акумулятора, так як час "
+#~ "буде оновлюватися 60 разів частіше, і тому не рекомендуються. Також цей "
+#~ "параметр буде проігноровано, якщо значення часового формату встановлено "
+#~ "як користувацьке."
+
+#~ msgid "Show the day of the week in the indicator"
+#~ msgstr "Показати день тижня в індикаторі"
+
+#~ msgid ""
+#~ "Puts the day of the week on the panel along with the time and/or date "
+#~ "depending on settings. This setting will be ignored if the time-format "
+#~ "value is set to custom."
+#~ msgstr ""
+#~ "Встановлює день тижня на панелі, а також час та/або дату в залежності від "
+#~ "налаштувань. Цей параметр буде проігноровано, якщо значення часового "
+#~ "формату встановлено як користувацьке."
+
+#~ msgid "Show the month and date in the indicator"
+#~ msgstr "Показати місяць і дату в індикаторі"
+
+#~ msgid ""
+#~ "Puts the month and the date in the panel along with the time and/or day "
+#~ "of the week depending on settings. This setting will be ignored if the "
+#~ "time-format value is set to custom."
+#~ msgstr ""
+#~ "Встановлює місяць і дату в панелі, а також час та/або день тижня залежно "
+#~ "від налаштувань. Цей параметр буде проігноровано, якщо значення часового "
+#~ "формату встановлено як користувацьке."
+
+#~ msgid "Show the year in the indicator"
+#~ msgstr "Показати рік в індикаторі"
+
+#~ msgid ""
+#~ "Puts the year in the panel along with the month and the date. This "
+#~ "setting will be ignored if either the time-format value is set to custom "
+#~ "or if show-date is set to false."
+#~ msgstr ""
+#~ "Встановлює рік у панелі разом із місяцем та датою. Цей параметр буде "
+#~ "проігноровано, якщо значення часового формату встановлено як "
+#~ "користувацьке, або якщо параметр show-date встановлений на false."
+
+#~ msgid "Show the monthly calendar in the indicator"
+#~ msgstr "Показати щомісячний календар у індикаторі"
+
+#~ msgid "Puts the monthly calendar in indicator-datetime's menu."
+#~ msgstr "Вставляє місячний календар в меню індикатора дати і часу."
+
+#~ msgid "Show week numbers in calendar"
+#~ msgstr "Показувати номери тижнів у календарі"
+
+#~ msgid ""
+#~ "Shows the week numbers in the monthly calendar in indicator-datetime's "
+#~ "menu."
+#~ msgstr ""
+#~ "Показує номери тижнів в місячному календарі в меню індикатора дати і часу."
+
+#~ msgid "Show events in the indicator"
+#~ msgstr "Показувати події в індикаторі"
+
+#~ msgid "Shows events from Evolution in indicator-datetime's menu."
+#~ msgstr "Показує події від Evolution в меню індикатора дати і часу."
+
+#~ msgid "Show the auto-detected location in the indicator"
+#~ msgstr "Показувати автоматично виявлене місцеположення в індикаторі"
+
+#~ msgid ""
+#~ "Shows your current location (determined from geoclue and /etc/timezone) "
+#~ "in indicator-datetime's menu."
+#~ msgstr ""
+#~ "Показує ваше поточне місцезнаходження (визначається з geoclue і /etc/"
+#~ "timezone) в меню індикатора дати і часу."
+
+#~ msgid "Show locations in the indicator"
+#~ msgstr "Показати місцезнаходження в індикаторі"
+
+#~ msgid "Shows custom defined locations in indicator-datetime's menu."
+#~ msgstr ""
+#~ "Показує визначені користувачем місцезнаходження в меню індикатора дати і "
+#~ "часу."
+
+#~ msgid "A List of locations"
+#~ msgstr "Список місць розташування"
+
+#~ msgid ""
+#~ "Adds the list of locations the user has configured to display in the "
+#~ "indicator-datetime menu."
+#~ msgstr ""
+#~ "Додає список розташувань, які користувач налаштував для відображення в "
+#~ "меню індикатора дати і часу."
+
+#~ msgid "The name of the current timezone"
+#~ msgstr "Назва поточного часового поясу"
+
+#, fuzzy
+#~ msgid ""
+#~ "Some timezones can be known by many different cities or names. This "
+#~ "setting describes how the current zone prefers to be named. Format is "
+#~ "\"TIMEZONE NAME\" (e.g. \"America/New_York Boston\" to name the New_York "
+#~ "zone Boston)."
+#~ msgstr ""
+#~ "Деякі часові пояси можуть бути відомі багатьма містами або "
+#~ "найменуваннями. Цей параметр описує, як поточна сфера вважає за краще "
+#~ "назвати. Формат - 'TIMEZONE NAME' (наприклад, 'America / New_York "
+#~ "Boston', щоб назвати зону New_York Boston)."

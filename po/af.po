@@ -1,0 +1,163 @@
+# Afrikaans translations for PACKAGE package.
+# Copyright (C) 2017 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2017.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-10-10 23:54+0200\n"
+"PO-Revision-Date: 2020-05-10 11:12+0000\n"
+"Last-Translator: iNetRoos <inetroos@gmail.com>\n"
+"Language-Team: Afrikaans <https://hosted.weblate.org/projects/ayatana-"
+"indicators/datetime-applet/af/>\n"
+"Language: af\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.1-dev\n"
+
+#. Translators, please edit/rearrange these strftime(3) tokens to suit your locale!
+#. Format string for the day on the first menuitem in the datetime indicator.
+#. This format string gives the full weekday, date, month, and year.
+#. en_US example: "%A, %B %e %Y" --> Saturday, October 31 2020"
+#. en_GB example: "%A, %e %B %Y" --> Saturday, 31 October 2020"
+#: src/menu.cpp:337
+msgid "%A, %e %B %Y"
+msgstr "%A, %e %B %Y"
+
+#. add the 'Add Event…' menuitem
+#: src/menu.cpp:438
+msgid "Add Event…"
+msgstr "Voeg Gebeurtenis in…"
+
+#: src/menu.cpp:448
+msgid "Clock"
+msgstr "Horlosie"
+
+#: src/menu.cpp:500
+#, fuzzy
+msgid "Time and Date Settings…"
+msgstr "Tyd & Datum instellings…"
+
+#: src/menu.cpp:555
+msgid "Date and Time"
+msgstr "Datum en Tyd"
+
+#: src/menu.cpp:564
+msgid "Time & date settings, quick calendar access"
+msgstr ""
+
+#: src/menu.cpp:613
+#, fuzzy
+msgid "Time and Date"
+msgstr "Tyd & Datum"
+
+#: src/menu.cpp:618
+#, c-format
+msgid "%s (has alarms)"
+msgstr "%s (het alarms)"
+
+#. * strftime(3) format for abbreviated weekday,
+#. hours, minutes in a 12h locale; e.g. Wed, 2:00 PM
+#: src/snap.cpp:147
+msgid "%a, %l:%M %p"
+msgstr "%a, %H:%M"
+
+#. * A strftime(3) format for abbreviated weekday,
+#. hours, minutes in a 24h locale; e.g. Wed, 14:00
+#: src/snap.cpp:151
+msgid "%a, %H:%M"
+msgstr "%a, %H:%M"
+
+#: src/snap.cpp:157
+#, c-format
+msgid "Alarm %s"
+msgstr "Alarm %s"
+
+#: src/snap.cpp:159
+#, c-format
+msgid "Event %s"
+msgstr ""
+
+#: src/snap.cpp:168 src/snap.cpp:172
+msgid "OK"
+msgstr "OK"
+
+#: src/snap.cpp:169
+msgid "Snooze"
+msgstr "Sluimer"
+
+#~ msgid "The calendar's default sound file."
+#~ msgstr "Die kalender se verstek audio lêer."
+
+#~ msgid ""
+#~ "If a calendar or reminder event doesn't specify its own sound file, this "
+#~ "file will be used as the fallback sound."
+#~ msgstr ""
+#~ "As 'n kalender- of herinneringgebeurtenis nie sy eie klanklêer "
+#~ "spesifiseer nie, sal hierdie lêer as die verstekklank gebruik word."
+
+#~ msgid "%l:%M:%S %p"
+#~ msgstr "%H:%M:%S"
+
+#~ msgid "%l:%M %p"
+#~ msgstr "%H:%M"
+
+#~ msgid "%H:%M:%S"
+#~ msgstr "%H:%M:%S"
+
+#~ msgid "%H:%M"
+#~ msgstr "%H:%M"
+
+#~ msgid "%a %b %e %Y"
+#~ msgstr "%a %e %b %Y"
+
+#~ msgid "%a %b %e"
+#~ msgstr "%a %e %b"
+
+#, c-format
+#~ msgid "%a"
+#~ msgstr "%a"
+
+#~ msgid "%b %e %Y"
+#~ msgstr "%e %b %Y"
+
+#~ msgid "%b %e"
+#~ msgstr "%e %b"
+
+#~ msgid "%Y"
+#~ msgstr "%Y"
+
+#~ msgid "Today"
+#~ msgstr "Vandag"
+
+#~ msgid "Tomorrow"
+#~ msgstr "Môre"
+
+#, c-format
+#~ msgid "%A"
+#~ msgstr "%A"
+
+#~ msgid "%a %d %b"
+#~ msgstr "%a %d %b"
+
+#~ msgid "Tomorrow %l:%M %p"
+#~ msgstr "Môre %H:%M"
+
+#~ msgid "%a %l:%M %p"
+#~ msgstr "Môre %H:%M"
+
+#~ msgid "%a %d %b %l:%M %p"
+#~ msgstr "%a %d %b %H:%M"
+
+#~ msgid "Tomorrow %H:%M"
+#~ msgstr "Môre %H:%M"
+
+#~ msgid "%a %H:%M"
+#~ msgstr "%a %H:%M"
+
+#~ msgid "%a %d %b %H:%M"
+#~ msgstr "%a %d %b %H:%M"

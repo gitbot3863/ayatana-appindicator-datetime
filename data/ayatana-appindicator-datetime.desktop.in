@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ayatana Appindicator Date & Time
+_Comment=Time and date settings, quick calendar access
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/ayatana-appindicator-datetime
+OnlyShowIn=MATE;XFCE;Budgie;
+NoDisplay=true
+StartupNotify=false
+Terminal=false

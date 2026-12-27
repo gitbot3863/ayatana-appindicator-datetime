@@ -1,0 +1,49 @@
+<schemalist>
+    <enum id="time-enum">
+        <value nick="locale-default" value="0" />
+        <value nick="12-hour" value="1" />
+        <value nick="24-hour" value="2" />
+    </enum>
+    <schema id="org.ayatana.appindicator.datetime" path="/org/ayatana/appindicator/datetime/" gettext-domain="ayatana-appindicator-datetime">
+        <key name="time-format" enum="time-enum">
+            <default>'locale-default'</default>
+            <summary>What the time format should be?</summary>
+            <description>Controls the time format that is displayed in the indicator. For most users this should be the default for their locale. You can override this to be either 12 or 24 hours.</description>
+        </key>
+        <key name="custom-time-format" type="s">
+            <default>""</default>
+            <summary>The format string passed to strftime</summary>
+            <description>An optional strftime format for the time and/or date shown on the panel. When non-empty, this overrides time-format, show-seconds, show-day, show-date, and show-year. When empty, those settings determine the format. See the strftime(3) manual for supported format specifiers.</description>
+        </key>
+        <key name="show-seconds" type="b">
+            <default>false</default>
+            <summary>Show the number of seconds in the indicator</summary>
+            <description>Makes the datetime indicator show the number of seconds in the indicator. This setting is ignored when custom-time-format is non-empty.</description>
+        </key>
+        <key name="show-day" type="b">
+            <default>true</default>
+            <summary>Show the day of the week in the indicator</summary>
+            <description>Puts the day of the week on the panel along with the time and/or date depending on settings. This setting is ignored when custom-time-format is non-empty.</description>
+        </key>
+        <key name="show-date" type="b">
+            <default>true</default>
+            <summary>Show the month and date in the indicator</summary>
+            <description>Puts the month and the date in the panel along with the time and/or day of the week depending on settings. This setting is ignored when custom-time-format is non-empty.</description>
+        </key>
+        <key name="show-year" type="b">
+            <default>false</default>
+            <summary>Show the year in the indicator</summary>
+            <description>Puts the year in the panel along with the month and the date. This setting is ignored when custom-time-format is non-empty or when show-date is false.</description>
+        </key>
+        <key name="show-week-numbers" type="b">
+            <default>false</default>
+            <summary>Show week numbers in calendar</summary>
+            <description>Shows the week numbers in the monthly calendar in the indicator's menu.</description>
+        </key>
+        <key name="locations" type="as">
+            <default>[]</default>
+            <summary>Timezones to display in the location section</summary>
+            <description>An ordered list of valid timezone identifiers (for example, "America/Los_Angeles" or "Europe/London"). Each configured timezone is displayed with a human-readable name and its local time. The location section is hidden when the list is empty.</description>
+        </key>
+    </schema>
+</schemalist>
