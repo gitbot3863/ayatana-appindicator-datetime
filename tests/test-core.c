@@ -3,7 +3,6 @@
 #include "actions.h"
 #include "appointment.h"
 #include "date-time.h"
-#include "dbus-shared.h"
 #include "formatter.h"
 #include "locations.h"
 #include "menu.h"
@@ -250,7 +249,7 @@ static void test_datetime_boundaries (void)
 
     for (guint index = 0; index < 10000; index++)
     {
-        GDateTime *point = datetime_new (pTimezone,
+        GDateTime *point = datetimeNew (pTimezone,
                                         g_rand_int_range (random, 1970, 3000),
                                         g_rand_int_range (random, 1, 13),
                                         g_rand_int_range (random, 1, 29),
@@ -260,49 +259,49 @@ static void test_datetime_boundaries (void)
         gint nYear = 0;
         gint nMonth = 0;
         gint nDay = 0;
-        datetime_get_ymd (point, &nYear, &nMonth, &nDay);
+        datetimeGetYmd (point, &nYear, &nMonth, &nDay);
 
-        GDateTime *start_month = datetime_start_of_month (point, pTimezone);
-        GDateTime *start_day = datetime_start_of_day (point, pTimezone);
-        GDateTime *start_minute = datetime_start_of_minute (point, pTimezone);
-        GDateTime *end_day = datetime_end_of_day (point, pTimezone);
-        GDateTime *end_month = datetime_end_of_month (point, pTimezone);
+        GDateTime *start_month = datetimeStartOfMonth (point, pTimezone);
+        GDateTime *start_day = datetimeStartOfDay (point, pTimezone);
+        GDateTime *start_minute = datetimeStartOfMinute (point, pTimezone);
+        GDateTime *end_day = datetimeEndOfDay (point, pTimezone);
+        GDateTime *end_month = datetimeEndOfMonth (point, pTimezone);
         gint check_year = 0;
         gint check_month = 0;
         gint check_day = 0;
 
-        datetime_get_ymd (start_month, &check_year, &check_month, &check_day);
+        datetimeGetYmd (start_month, &check_year, &check_month, &check_day);
         g_assert_cmpint (check_year, ==, nYear);
         g_assert_cmpint (check_month, ==, nMonth);
         g_assert_cmpint (check_day, ==, 1);
-        g_assert_cmpint (datetime_get_hour (start_month), ==, 0);
-        g_assert_cmpint (datetime_get_minute (start_month), ==, 0);
-        g_assert_cmpfloat (datetime_get_seconds (start_month), ==, 0.0);
+        g_assert_cmpint (datetimeGetHour (start_month), ==, 0);
+        g_assert_cmpint (datetimeGetMinute (start_month), ==, 0);
+        g_assert_cmpfloat (datetimeGetSeconds (start_month), ==, 0.0);
 
-        datetime_get_ymd (start_day, &check_year, &check_month, &check_day);
+        datetimeGetYmd (start_day, &check_year, &check_month, &check_day);
         g_assert_cmpint (check_year, ==, nYear);
         g_assert_cmpint (check_month, ==, nMonth);
         g_assert_cmpint (check_day, ==, nDay);
-        g_assert_cmpint (datetime_get_hour (start_day), ==, 0);
-        g_assert_cmpint (datetime_get_minute (start_day), ==, 0);
-        g_assert_cmpfloat (datetime_get_seconds (start_day), ==, 0.0);
+        g_assert_cmpint (datetimeGetHour (start_day), ==, 0);
+        g_assert_cmpint (datetimeGetMinute (start_day), ==, 0);
+        g_assert_cmpfloat (datetimeGetSeconds (start_day), ==, 0.0);
 
-        datetime_get_ymd (start_minute, &check_year, &check_month, &check_day);
+        datetimeGetYmd (start_minute, &check_year, &check_month, &check_day);
         g_assert_cmpint (check_year, ==, nYear);
         g_assert_cmpint (check_month, ==, nMonth);
         g_assert_cmpint (check_day, ==, nDay);
-        g_assert_cmpint (datetime_get_hour (start_minute), ==, datetime_get_hour (point));
-        g_assert_cmpint (datetime_get_minute (start_minute), ==, datetime_get_minute (point));
-        g_assert_cmpfloat (datetime_get_seconds (start_minute), ==, 0.0);
+        g_assert_cmpint (datetimeGetHour (start_minute), ==, datetimeGetHour (point));
+        g_assert_cmpint (datetimeGetMinute (start_minute), ==, datetimeGetMinute (point));
+        g_assert_cmpfloat (datetimeGetSeconds (start_minute), ==, 0.0);
 
         GDateTime *next_day = g_date_time_add_days (point, 1);
-        GDateTime *next_day_start = datetime_start_of_day (next_day, pTimezone);
-        GDateTime *end_day_plus_second = datetime_add_full (end_day, 0, 0, 0, 0, 0, 1.0);
+        GDateTime *next_day_start = datetimeStartOfDay (next_day, pTimezone);
+        GDateTime *end_day_plus_second = datetimeAddFull (end_day, 0, 0, 0, 0, 0, 1.0);
         g_assert_cmpint (g_date_time_compare (next_day_start, end_day_plus_second), ==, 0);
 
         GDateTime *plus_month = g_date_time_add_days (point, 31);
-        GDateTime *plus_month_start = datetime_start_of_month (plus_month, pTimezone);
-        GDateTime *end_month_plus_second = datetime_add_full (end_month, 0, 0, 0, 0, 0, 1.0);
+        GDateTime *plus_month_start = datetimeStartOfMonth (plus_month, pTimezone);
+        GDateTime *end_month_plus_second = datetimeAddFull (end_month, 0, 0, 0, 0, 0, 1.0);
         g_assert_cmpint (g_date_time_compare (plus_month_start, end_month_plus_second), ==, 0);
 
         g_date_time_unref (end_month_plus_second);
@@ -1276,11 +1275,11 @@ static void timedated_mock_method_call (GDBusConnection *pConnection, const gcha
         g_variant_builder_init (&invalidated, G_VARIANT_TYPE_STRING_ARRAY);
         g_dbus_connection_emit_signal (pConnection,
                                        NULL,
-                                       BUS_TIMEDATE1_ADDR,
-                                       BUS_PROPERTIES_IFACE,
-                                       BUS_PROPERTIES_SIGNAL_CHANGED,
+                                       "/org/freedesktop/timedate1",
+                                       "org.freedesktop.DBus.Properties",
+                                       "PropertiesChanged",
                                        g_variant_new ("(s@a{sv}@as)",
-                                                      BUS_TIMEDATE1_IFACE,
+                                                      "org.freedesktop.timedate1",
                                                       g_variant_builder_end (&changed),
                                                       g_variant_builder_end (&invalidated)),
                                        NULL);
@@ -1332,9 +1331,9 @@ static void timedated_mock_service_start (TimedatedMockService *service, GDBusCo
     g_assert_no_error (pError);
     service->state.pTimezone = g_strdup (pTimezone);
 
-    GDBusInterfaceInfo *interface_info = g_dbus_node_info_lookup_interface (service->node_info, BUS_TIMEDATE1_IFACE);
+    GDBusInterfaceInfo *interface_info = g_dbus_node_info_lookup_interface (service->node_info, "org.freedesktop.timedate1");
     service->registration_id = g_dbus_connection_register_object (pConnection,
-                                                                    BUS_TIMEDATE1_ADDR,
+                                                                    "/org/freedesktop/timedate1",
                                                                     interface_info,
                                                                     &timedated_mock_vtable,
                                                                     &service->state,
@@ -1343,13 +1342,13 @@ static void timedated_mock_service_start (TimedatedMockService *service, GDBusCo
     g_assert_no_error (pError);
     g_assert_cmpuint (service->registration_id, !=, 0);
     service->owner_id = g_bus_own_name_on_connection (pConnection,
-                                                       BUS_TIMEDATE1_BUSNAME,
+                                                       "org.freedesktop.timedate1",
                                                        G_BUS_NAME_OWNER_FLAGS_NONE,
                                                        NULL,
                                                        NULL,
                                                        NULL,
                                                        NULL);
-    g_assert_true (test_wait_for_name (pConnection, BUS_TIMEDATE1_BUSNAME, 1000));
+    g_assert_true (test_wait_for_name (pConnection, "org.freedesktop.timedate1", 1000));
 }
 
 static void timedated_mock_service_stop (TimedatedMockService *service)
@@ -1441,10 +1440,10 @@ static void test_timedated_timezone_native (void)
 
     TimedatedCall call = { 0 };
     g_dbus_connection_call (g_test_bus.system_bus,
-                            BUS_TIMEDATE1_BUSNAME,
-                            BUS_TIMEDATE1_ADDR,
-                            BUS_TIMEDATE1_IFACE,
-                            BUS_TIMEDATE1_METHOD_SET_TIMEZONE,
+                            "org.freedesktop.timedate1",
+                            "/org/freedesktop/timedate1",
+                            "org.freedesktop.timedate1",
+                            "SetTimezone",
                             g_variant_new ("(sb)", "America/Los_Angeles", FALSE),
                             G_VARIANT_TYPE_UNIT,
                             G_DBUS_CALL_FLAGS_NONE,

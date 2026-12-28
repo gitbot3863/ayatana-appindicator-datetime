@@ -177,6 +177,7 @@ static void test_clock_minute_boundary (void)
 
     g_object_set (pTimezone, "timezone", "America/New_York", NULL);
     pClock = clock_new (pTimezone);
+    g_signal_connect (pClock, "minute-changed", G_CALLBACK (clock_on_minute_changed), &signal);
     test_wait_msec (250);
 
     pNow = clockGetLocaltime (pClock);
@@ -186,12 +187,9 @@ static void test_clock_minute_boundary (void)
     g_assert_cmpint (wait_usec, >, 0);
 
     loop = g_main_loop_new (NULL, FALSE);
-    g_signal_connect (pClock, "minute-changed", G_CALLBACK (clock_on_minute_changed), &signal);
 
-    g_assert_true (test_wait_until (loop,
-                                   clock_signal_received,
-                                   &signal,
-                                   (guint) (wait_usec / 1000) + 5000));
+
+    g_assert_true (test_wait_until (loop, clock_signal_received, &signal, (guint) (wait_usec / 1000) + 5000));
     g_assert_cmpuint (signal.count, ==, 1);
 
     g_main_loop_unref (loop);

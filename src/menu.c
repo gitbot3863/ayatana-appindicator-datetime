@@ -110,8 +110,8 @@ GPtrArray* datetime_menu_get_display_appointments (const GPtrArray *lAppointment
         GTimeZone *pTimezone = g_date_time_get_timezone (pNow);
         GDateTime *pAfterMinute = g_date_time_add_minutes (pNow, 1);
         GDateTime *pNextMinute = g_date_time_add_seconds (pAfterMinute, -g_date_time_get_seconds (pNow));
-        GDateTime *pStartOfDay = datetime_start_of_day (pNow, pTimezone);
-        GDateTime *pEndOfDay = datetime_end_of_day (pNow, pTimezone);
+        GDateTime *pStartOfDay = datetimeStartOfDay (pNow, pTimezone);
+        GDateTime *pEndOfDay = datetimeEndOfDay (pNow, pTimezone);
         GDateTime *pSortDates[] = { pNextMinute, pStartOfDay, pEndOfDay };
 
         g_ptr_array_sort_with_data (lResult, datetimeMenuCompareForCulling, pSortDates);
@@ -425,11 +425,11 @@ void datetime_menu_update_upcoming (DatetimeMenu *pMenu)
         return;
     }
 
-    if (datetime_is_same_day (pNow, pMonth))
+    if (datetimeIsSameDay (pNow, pMonth))
         pBegin = g_date_time_ref (pNow);
 
     else
-        pBegin = datetime_start_of_day (pMonth, g_date_time_get_timezone (pMonth));
+        pBegin = datetimeStartOfDay (pMonth, g_date_time_get_timezone (pMonth));
 
     lAppointments = pPrivate->cCallbacks.getUpcomingAppointments (pPrivate->pCallbackData);
     lDisplayed = datetime_menu_get_display_appointments (lAppointments, pBegin, 5);

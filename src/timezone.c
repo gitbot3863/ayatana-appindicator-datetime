@@ -1,7 +1,5 @@
 #include "timezone.h"
 
-#include "dbus-shared.h"
-
 typedef struct
 {
     GWeakRef cObject;
@@ -214,11 +212,11 @@ static void timedatedTimezoneAskForTimezone (DatetimeTimedatedTimezone *pTimezon
     DatetimeTimedatedTimezonePrivate *pPrivate = pTimezone->pPrivate;
 
     g_dbus_connection_call (pPrivate->pConnection,
-                            BUS_TIMEDATE1_BUSNAME,
-                            BUS_TIMEDATE1_ADDR,
-                            BUS_PROPERTIES_IFACE,
-                            BUS_PROPERTIES_METHOD_GET,
-                            g_variant_new ("(ss)", BUS_TIMEDATE1_IFACE, BUS_TIMEDATE1_PROPERTY_TIMEZONE),
+                            "org.freedesktop.timedate1",
+                            "/org/freedesktop/timedate1",
+                            "org.freedesktop.DBus.Properties",
+                            "Get",
+                            g_variant_new ("(ss)", "org.freedesktop.timedate1", "Timezone"),
                             G_VARIANT_TYPE ("(v)"),
                             G_DBUS_CALL_FLAGS_NONE,
                             -1,
@@ -257,13 +255,13 @@ static void timedatedTimezoneOnPropertiesChanged (GDBusConnection *pConnection G
 
     g_variant_get (pParameters, "(s@a{sv}^as)", &sInterface, &pChangedProperties, &lInvalidatedProperties);
 
-    if (g_strcmp0 (sInterface, BUS_TIMEDATE1_IFACE) == 0 &&
-        g_variant_lookup (pChangedProperties, BUS_TIMEDATE1_PROPERTY_TIMEZONE, "&s", &sTimezone))
+    if (g_strcmp0 (sInterface, "org.freedesktop.timedate1") == 0 &&
+        g_variant_lookup (pChangedProperties, "Timezone", "&s", &sTimezone))
     {
         timedatedTimezoneSetTimezone (pTimezone, sTimezone);
     }
-    else if (g_strcmp0 (sInterface, BUS_TIMEDATE1_IFACE) == 0 &&
-             g_strv_contains ((const gchar * const *) lInvalidatedProperties, BUS_TIMEDATE1_PROPERTY_TIMEZONE))
+    else if (g_strcmp0 (sInterface, "org.freedesktop.timedate1") == 0 &&
+             g_strv_contains ((const gchar * const *) lInvalidatedProperties, "Timezone"))
     {
         timedatedTimezoneAskForTimezone (pTimezone);
     }
@@ -338,7 +336,7 @@ DatetimeTimedatedTimezone* datetime_timedated_timezone_new (GDBusConnection *pCo
     pPrivate->pConnection = g_object_ref (pConnection);
 
     pPrivate->nWatcherId = g_bus_watch_name_on_connection (pPrivate->pConnection,
-                                                           BUS_TIMEDATE1_BUSNAME,
+                                                           "org.freedesktop.timedate1",
                                                            G_BUS_NAME_WATCHER_FLAGS_AUTO_START,
                                                            timedatedTimezoneOnAppeared,
                                                            timedatedTimezoneOnVanished,
@@ -346,10 +344,10 @@ DatetimeTimedatedTimezone* datetime_timedated_timezone_new (GDBusConnection *pCo
                                                            weakObjectFree);
 
     pPrivate->nSignalSubscriptionId = g_dbus_connection_signal_subscribe (pPrivate->pConnection,
-                                                                           BUS_TIMEDATE1_IFACE,
-                                                                           BUS_PROPERTIES_IFACE,
-                                                                           BUS_PROPERTIES_SIGNAL_CHANGED,
-                                                                           BUS_TIMEDATE1_ADDR,
+                                                                           "org.freedesktop.timedate1",
+                                                                           "org.freedesktop.DBus.Properties",
+                                                                           "PropertiesChanged",
+                                                                           "/org/freedesktop/timedate1",
                                                                            NULL,
                                                                            G_DBUS_SIGNAL_FLAGS_NONE,
                                                                            timedatedTimezoneOnPropertiesChanged,

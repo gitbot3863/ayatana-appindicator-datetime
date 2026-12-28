@@ -1,7 +1,6 @@
 #include <ayatana/common/utils.h>
 #include "actions.h"
 #include "date-time.h"
-#include "dbus-shared.h"
 
 G_DEFINE_TYPE_WITH_PRIVATE (Actions, actions, G_TYPE_OBJECT)
 
@@ -22,7 +21,7 @@ static GVariant* createCalendarState (Actions *self)
 
         if (pAppointment != NULL && pAppointment->pBegin != NULL)
         {
-            gint nDay = datetime_get_day_of_month (pAppointment->pBegin);
+            gint nDay = datetimeGetDayOfMonth (pAppointment->pBegin);
 
             if (nDay > 0 && nDay < (gint) G_N_ELEMENTS (bDays))
             {
@@ -57,7 +56,7 @@ static GVariant* createCalendarState (Actions *self)
 
     if (pMonth != NULL)
     {
-        nTime = datetime_to_unix (pMonth);
+        nTime = datetimeToUnix (pMonth);
     }
 
     pValue = g_variant_new_int64 (nTime);
@@ -107,7 +106,7 @@ static void onAppointmentActivated (GSimpleAction *pAction G_GNUC_UNUSED, GVaria
 
         if (pAppointment != NULL && g_strcmp0 (pAppointment->sUid, sUid) == 0)
         {
-            GDateTime *pDate = datetime_new_from_unix_local (nUnixTime);
+            GDateTime *pDate = g_date_time_new_from_unix_local (nUnixTime);
             self->pPrivate->cCallbacks.openAppointment (self->pPrivate->pUserData, pAppointment, pDate);
             g_date_time_unref (pDate);
 
@@ -143,12 +142,12 @@ static void onCalendarActivated (GSimpleAction *pAction G_GNUC_UNUSED, GVariant 
 
         if (nUnixTime != 0)
         {
-            pDate = datetime_new_from_unix_local (nUnixTime);
+            pDate = g_date_time_new_from_unix_local (nUnixTime);
         }
         else
         {
             GTimeZone *pTimezone = g_time_zone_new_local ();
-            pDate = datetime_new_now (pTimezone);
+            pDate = datetimeNewNow (pTimezone);
             g_time_zone_unref (pTimezone);
         }
 
@@ -192,9 +191,9 @@ static void onCalendarDateActivated (GSimpleAction *pAction G_GNUC_UNUSED, GVari
     gint64 nUnixTime = g_variant_get_int64 (pState);
     g_return_if_fail (nUnixTime != 0);
 
-    GDateTime *pDate = datetime_new_from_unix_local (nUnixTime);
+    GDateTime *pDate = g_date_time_new_from_unix_local (nUnixTime);
     GTimeZone *pTimezone = g_date_time_get_timezone (pDate);
-    GDateTime *pStartOfDay = datetime_start_of_day (pDate, pTimezone);
+    GDateTime *pStartOfDay = datetimeStartOfDay (pDate, pTimezone);
     self->pPrivate->cCallbacks.setCalendarDate (self->pPrivate->pUserData, pStartOfDay, FALSE);
     g_date_time_unref (pStartOfDay);
     g_date_time_unref (pDate);
@@ -320,9 +319,9 @@ gchar* actionsOpenCalendarApp (GDateTime *pDate)
     g_return_val_if_fail (pDate != NULL, NULL);
 
     GTimeZone *pTimezone = g_date_time_get_timezone (pDate);
-    GDateTime *pStartOfDay = datetime_start_of_day (pDate, pTimezone);
-    GDateTime *pUtc = datetime_to_timezone (pStartOfDay, "UTC");
-    gchar *sCommand = datetime_format (pUtc, "evolution \"calendar:///?startdate=%Y%m%dT%H%M%SZ\"");
+    GDateTime *pStartOfDay = datetimeStartOfDay (pDate, pTimezone);
+    GDateTime *pUtc = datetimeToTimezone (pStartOfDay, "UTC");
+    gchar *sCommand = datetimeFormat (pUtc, "evolution \"calendar:///?startdate=%Y%m%dT%H%M%SZ\"");
     ayatana_common_utils_execute_command (sCommand);
 
     g_date_time_unref (pUtc);
@@ -400,7 +399,7 @@ static void onTimedateProxyReady (GObject *pObject G_GNUC_UNUSED, GAsyncResult *
     }
 
     GVariant *pTimezone = g_variant_new ("(sb)", pData->sTimezone, TRUE);
-    g_dbus_proxy_call (pProxy, BUS_TIMEDATE1_METHOD_SET_TIMEZONE, pTimezone, G_DBUS_CALL_FLAGS_NONE, -1, NULL, onSetTimezoneResponse, pData);
+    g_dbus_proxy_call (pProxy, "SetTimezone", pTimezone, G_DBUS_CALL_FLAGS_NONE, -1, NULL, onSetTimezoneResponse, pData);
     g_object_unref (pProxy);
 }
 
@@ -411,5 +410,5 @@ void actionsSetLocation (const gchar *sTimezone)
     SetLocationData *pData = g_new0 (SetLocationData, 1);
     pData->sTimezone = g_strdup (sTimezone);
 
-    g_dbus_proxy_new_for_bus (G_BUS_TYPE_SYSTEM, G_DBUS_PROXY_FLAGS_NONE, NULL, BUS_TIMEDATE1_BUSNAME, BUS_TIMEDATE1_ADDR, BUS_TIMEDATE1_IFACE, NULL, onTimedateProxyReady, pData);
+    g_dbus_proxy_new_for_bus (G_BUS_TYPE_SYSTEM, G_DBUS_PROXY_FLAGS_NONE, NULL, "org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1", NULL, onTimedateProxyReady, pData);
 }

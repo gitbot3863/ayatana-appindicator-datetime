@@ -1,11 +1,8 @@
 #include <glib-unix.h>
 #include <sys/timerfd.h>
-#include <unistd.h>
 #include <errno.h>
-#include <stdint.h>
 #include "clock.h"
 #include "date-time.h"
-#include "timezone.h"
 
 G_DEFINE_TYPE_WITH_PRIVATE (Clock, clock, G_TYPE_OBJECT)
 
@@ -85,8 +82,8 @@ static void resetTimer (Clock *self)
     GDateTime *pNext = g_date_time_add_minutes (pNow, 1);
     g_date_time_unref (pNow);
     gdouble fSeconds = g_date_time_get_seconds (pNext);
-    g_date_time_unref (pNext);
     GDateTime *pStartOfNext = g_date_time_add_seconds (pNext, -fSeconds);
+    g_date_time_unref (pNext);
     struct itimerspec cTimerValue = {0};
     cTimerValue.it_value.tv_sec = g_date_time_to_unix (pStartOfNext);
     g_date_time_unref (pStartOfNext);
@@ -107,14 +104,14 @@ static void resetTimer (Clock *self)
 static void refresh (Clock *self)
 {
     GDateTime *pNow = clockGetLocaltime (self);
-    gboolean bMinute = datetime_is_same_minute (self->pPrivate->pPreviousDateTime, pNow);
+    gboolean bMinute = datetimeIsSameMinute (self->pPrivate->pPreviousDateTime, pNow);
 
     if (self->pPrivate->pPreviousDateTime == NULL || !bMinute)
     {
         emitMinuteChanged (self);
     }
 
-    gboolean bDay = datetime_is_same_day (self->pPrivate->pPreviousDateTime, pNow);
+    gboolean bDay = datetimeIsSameDay (self->pPrivate->pPreviousDateTime, pNow);
 
     if (self->pPrivate->pPreviousDateTime == NULL || !bDay)
     {

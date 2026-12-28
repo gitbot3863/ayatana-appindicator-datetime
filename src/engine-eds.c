@@ -106,7 +106,7 @@ static gint appointmentCompare (gconstpointer pFirstData, gconstpointer pSecondD
     if (pSecond->pBegin == NULL)
         return 1;
 
-    return datetime_compare (pFirst->pBegin, pSecond->pBegin);
+    return datetimeCompare (pFirst->pBegin, pSecond->pBegin);
 }
 
 static void appointmentTaskUnref (AppointmentTask *pTask)
@@ -257,7 +257,7 @@ static GDateTime* datetimeEdsEngineDatetimeFromComponentDateTime (ECalClient *pC
     if (pTimezone == NULL)
         pTimezone = g_time_zone_ref (pDefaultTimezone);
 
-    pDateTime = datetime_new (pTimezone,
+    pDateTime = datetimeNew (pTimezone,
                               i_cal_time_get_year (pValue),
                               i_cal_time_get_month (pValue),
                               i_cal_time_get_day (pValue),
@@ -547,8 +547,8 @@ static Appointment* datetimeEdsEngineGetAppointment (ECalClient *pClient, GCance
         pEnd = g_date_time_ref (pBegin);
 
     Appointment *pAppointment = appointmentNew (sUid, NULL, sSummary, pBegin, pEnd);
-    gchar *sBegin = pBegin != NULL ? datetime_format (pBegin, "%F %T %z") : g_strdup ("");
-    gchar *sEnd = pEnd != NULL ? datetime_format (pEnd, "%F %T %z") : g_strdup ("");
+    gchar *sBegin = pBegin != NULL ? datetimeFormat (pBegin, "%F %T %z") : g_strdup ("");
+    gchar *sEnd = pEnd != NULL ? datetimeFormat (pEnd, "%F %T %z") : g_strdup ("");
     ICalComponent *pICalComponent = e_cal_component_get_icalcomponent (pComponent);
 
     g_debug ("%s got appointment from %s to %s: %s",
@@ -570,10 +570,10 @@ static gint appointmentIntervalCompare (gconstpointer pFirstData, gconstpointer 
 {
     const AppointmentInterval *pFirst = *(AppointmentInterval * const *) pFirstData;
     const AppointmentInterval *pSecond = *(AppointmentInterval * const *) pSecondData;
-    gint nComparison = datetime_compare (pFirst->pBegin, pSecond->pBegin);
+    gint nComparison = datetimeCompare (pFirst->pBegin, pSecond->pBegin);
 
     if (nComparison == 0)
-        nComparison = datetime_compare (pFirst->pEnd, pSecond->pEnd);
+        nComparison = datetimeCompare (pFirst->pEnd, pSecond->pEnd);
 
     return nComparison;
 }
@@ -610,15 +610,15 @@ static void datetimeEdsEngineAddEventInstancesToSubtask (ECalComponentAlarms *co
             gint64 tEnd = e_cal_component_alarm_instance_get_occur_end (pAlarmInstance);
             gboolean bDuplicate = FALSE;
 
-            pInterval->pBegin = datetime_new_from_unix (pTimezone, tBegin);
-            pInterval->pEnd = datetime_new_from_unix (pTimezone, tEnd);
+            pInterval->pBegin = datetimeNewFromUnix (pTimezone, tBegin);
+            pInterval->pEnd = datetimeNewFromUnix (pTimezone, tEnd);
 
             for (guint nIndex = 0; nIndex < lInstances->len; nIndex++)
             {
                 AppointmentInterval *pExisting = g_ptr_array_index (lInstances, nIndex);
 
-                if (datetime_compare (pInterval->pBegin, pExisting->pBegin) == 0 &&
-                    datetime_compare (pInterval->pEnd, pExisting->pEnd) == 0)
+                if (datetimeCompare (pInterval->pBegin, pExisting->pBegin) == 0 &&
+                    datetimeCompare (pInterval->pEnd, pExisting->pEnd) == 0)
                 {
                     bDuplicate = TRUE;
 
@@ -670,8 +670,8 @@ static void datetimeEdsEngineAddEventFetchListDone (ClientSubtask *pSubtask)
     GSList *lComponentAlarms = NULL;
 
     e_cal_util_generate_alarms_for_list (pSubtask->lInstanceComponents,
-                                         datetime_to_unix (pSubtask->pTask->pBegin),
-                                         datetime_to_unix (pSubtask->pTask->pEnd),
+                                         datetimeToUnix (pSubtask->pTask->pBegin),
+                                         datetimeToUnix (pSubtask->pTask->pEnd),
                                          (ECalComponentAlarmAction *) eOmit,
                                          &lComponentAlarms,
                                          e_cal_client_tzlookup_cb,
@@ -679,8 +679,8 @@ static void datetimeEdsEngineAddEventFetchListDone (ClientSubtask *pSubtask)
                                          NULL);
 
     e_cal_util_generate_alarms_for_list (pSubtask->lComponents,
-                                         datetime_to_unix (pSubtask->pTask->pBegin),
-                                         datetime_to_unix (pSubtask->pTask->pEnd),
+                                         datetimeToUnix (pSubtask->pTask->pBegin),
+                                         datetimeToUnix (pSubtask->pTask->pEnd),
                                          (ECalComponentAlarmAction *) eOmit,
                                          &lComponentAlarms,
                                          e_cal_client_tzlookup_cb,
@@ -1171,8 +1171,8 @@ void datetime_eds_engine_get_appointments (DatetimeEdsEngine *pEngine, GDateTime
     if (pTimezone == NULL)
         pTimezone = g_time_zone_new_local ();
 
-    sBegin = datetime_format (pBegin, "%F %T");
-    sEnd = datetime_format (pEnd, "%F %T");
+    sBegin = datetimeFormat (pBegin, "%F %T");
+    sEnd = datetimeFormat (pEnd, "%F %T");
     g_debug ("getting all appointments from [%s ... %s]", sBegin, sEnd);
     g_free (sBegin);
     g_free (sEnd);
@@ -1237,8 +1237,8 @@ void datetime_eds_engine_get_appointments (DatetimeEdsEngine *pEngine, GDateTime
             pSubtask->dParentUids = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
             e_cal_client_generate_instances (pClient,
-                                             datetime_to_unix (pBegin),
-                                             datetime_to_unix (pEnd),
+                                             datetimeToUnix (pBegin),
+                                             datetimeToUnix (pEnd),
                                              pPrivate->pCancellable,
                                              datetimeEdsEngineOnEventGenerated,
                                              pSubtask,

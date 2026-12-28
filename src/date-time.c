@@ -1,6 +1,15 @@
 #include "date-time.h"
 
-GDateTime* datetime_new (GTimeZone *pTimezone, gint nYear, gint nMonth, gint nDay, gint nHour, gint nMinute, gdouble fSeconds)
+static GDateTime* datetimeAddDays (GDateTime *pDateTime, gint nDays)
+{
+    g_return_val_if_fail (pDateTime != NULL, NULL);
+
+    GDateTime *pResult = g_date_time_add_days (pDateTime, nDays);
+
+    return pResult;
+}
+
+GDateTime* datetimeNew (GTimeZone *pTimezone, gint nYear, gint nMonth, gint nDay, gint nHour, gint nMinute, gdouble fSeconds)
 {
     g_return_val_if_fail (pTimezone != NULL, NULL);
 
@@ -9,14 +18,12 @@ GDateTime* datetime_new (GTimeZone *pTimezone, gint nYear, gint nMonth, gint nDa
     return pDateTime;
 }
 
-GDateTime* datetime_new_from_unix (GTimeZone *pTimezone, gint64 nUnixTime)
+GDateTime* datetimeNewFromUnix (GTimeZone *pTimezone, gint64 nUnixTime)
 {
-    GDateTime *pUtcDateTime = NULL;
-    GDateTime *pDateTime = NULL;
-
     g_return_val_if_fail (pTimezone != NULL, NULL);
 
-    pUtcDateTime = g_date_time_new_from_unix_utc (nUnixTime);
+    GDateTime *pDateTime = NULL;
+    GDateTime *pUtcDateTime = g_date_time_new_from_unix_utc (nUnixTime);
 
     if (pUtcDateTime != NULL)
     {
@@ -27,7 +34,7 @@ GDateTime* datetime_new_from_unix (GTimeZone *pTimezone, gint64 nUnixTime)
     return pDateTime;
 }
 
-GDateTime* datetime_new_now (GTimeZone *pTimezone)
+GDateTime* datetimeNewNow (GTimeZone *pTimezone)
 {
     g_return_val_if_fail (pTimezone != NULL, NULL);
 
@@ -36,95 +43,86 @@ GDateTime* datetime_new_now (GTimeZone *pTimezone)
     return pDateTime;
 }
 
-GDateTime* datetime_new_from_unix_local (gint64 nUnixTime)
+GDateTime* datetimeToTimezone (GDateTime *pDateTime, const gchar *sIdentifier)
 {
-    GDateTime *pDateTime = g_date_time_new_from_unix_local (nUnixTime);
-
-    return pDateTime;
-}
-
-GDateTime* datetime_to_timezone (GDateTime *pDateTime, const gchar *sIdentifier)
-{
-    GTimeZone *pTimezone = NULL;
-    GDateTime *pResult = NULL;
-
     g_return_val_if_fail (pDateTime != NULL, NULL);
     g_return_val_if_fail (sIdentifier != NULL, NULL);
 
-    pTimezone = g_time_zone_new_identifier (sIdentifier);
+    GTimeZone *pTimezone = g_time_zone_new_identifier (sIdentifier);
 
     if (pTimezone == NULL)
+    {
         pTimezone = g_time_zone_new_utc ();
+    }
 
-    pResult = g_date_time_to_timezone (pDateTime, pTimezone);
+    GDateTime *pResult = g_date_time_to_timezone (pDateTime, pTimezone);
     g_time_zone_unref (pTimezone);
 
     return pResult;
 }
 
-GDateTime* datetime_start_of_month (GDateTime *pDateTime, GTimeZone *pTimezone)
+GDateTime* datetimeStartOfMonth (GDateTime *pDateTime, GTimeZone *pTimezone)
 {
-    gint nYear = 0;
-    gint nMonth = 0;
-
     g_return_val_if_fail (pDateTime != NULL, NULL);
     g_return_val_if_fail (pTimezone != NULL, NULL);
 
+    gint nYear = 0;
+    gint nMonth = 0;
     g_date_time_get_ymd (pDateTime, &nYear, &nMonth, NULL);
 
-    GDateTime *pResult = datetime_new (pTimezone, nYear, nMonth, 1, 0, 0, 0);
+    GDateTime *pResult = datetimeNew (pTimezone, nYear, nMonth, 1, 0, 0, 0);
 
     return pResult;
 }
 
-GDateTime* datetime_start_of_day (GDateTime *pDateTime, GTimeZone *pTimezone)
+GDateTime* datetimeStartOfDay (GDateTime *pDateTime, GTimeZone *pTimezone)
 {
+    g_return_val_if_fail (pDateTime != NULL, NULL);
+    g_return_val_if_fail (pTimezone != NULL, NULL);
+
     gint nYear = 0;
     gint nMonth = 0;
     gint nDay = 0;
-
-    g_return_val_if_fail (pDateTime != NULL, NULL);
-    g_return_val_if_fail (pTimezone != NULL, NULL);
-
     g_date_time_get_ymd (pDateTime, &nYear, &nMonth, &nDay);
 
-    GDateTime *pResult = datetime_new (pTimezone, nYear, nMonth, nDay, 0, 0, 0);
+    GDateTime *pResult = datetimeNew (pTimezone, nYear, nMonth, nDay, 0, 0, 0);
 
     return pResult;
 }
 
-GDateTime* datetime_start_of_minute (GDateTime *pDateTime, GTimeZone *pTimezone)
+GDateTime* datetimeStartOfMinute (GDateTime *pDateTime, GTimeZone *pTimezone)
 {
     g_return_val_if_fail (pDateTime != NULL, NULL);
     g_return_val_if_fail (pTimezone != NULL, NULL);
 
-    GDateTime *pResult = datetime_new (pTimezone,
-                                       g_date_time_get_year (pDateTime),
-                                       g_date_time_get_month (pDateTime),
-                                       g_date_time_get_day_of_month (pDateTime),
-                                       g_date_time_get_hour (pDateTime),
-                                       g_date_time_get_minute (pDateTime),
-                                       0);
+    gint nYear = g_date_time_get_year (pDateTime);
+    gint nMonth = g_date_time_get_month (pDateTime);
+    gint nDay = g_date_time_get_day_of_month (pDateTime);
+    gint nHour = g_date_time_get_hour (pDateTime);
+    gint nMinute = g_date_time_get_minute (pDateTime);
+    GDateTime *pResult = datetimeNew (pTimezone, nYear, nMonth, nDay, nHour, nMinute, 0);
 
     return pResult;
 }
 
-GDateTime* datetime_end_of_day (GDateTime *pDateTime, GTimeZone *pTimezone)
+GDateTime* datetimeEndOfDay (GDateTime *pDateTime, GTimeZone *pTimezone)
 {
-    GDateTime *pNextDay = NULL;
+    g_return_val_if_fail (pDateTime != NULL, NULL);
+    g_return_val_if_fail (pTimezone != NULL, NULL);
+
+    GDateTime *pNextDay = datetimeAddDays (pDateTime, 1);
     GDateTime *pStartOfDay = NULL;
     GDateTime *pEndOfDay = NULL;
 
-    g_return_val_if_fail (pDateTime != NULL, NULL);
-    g_return_val_if_fail (pTimezone != NULL, NULL);
-
-    pNextDay = datetime_add_days (pDateTime, 1);
-
     if (pNextDay != NULL)
-        pStartOfDay = datetime_start_of_day (pNextDay, pTimezone);
+    {
+        pStartOfDay = datetimeStartOfDay (pNextDay, pTimezone);
+    }
 
     if (pStartOfDay != NULL)
-        pEndOfDay = datetime_add_full (pStartOfDay, 0, 0, 0, 0, 0, -1);
+    {
+        pEndOfDay = datetimeAddFull (pStartOfDay, 0, 0, 0, 0, 0, -1);
+    }
 
     g_clear_pointer (&pStartOfDay, g_date_time_unref);
     g_clear_pointer (&pNextDay, g_date_time_unref);
@@ -132,22 +130,24 @@ GDateTime* datetime_end_of_day (GDateTime *pDateTime, GTimeZone *pTimezone)
     return pEndOfDay;
 }
 
-GDateTime* datetime_end_of_month (GDateTime *pDateTime, GTimeZone *pTimezone)
+GDateTime* datetimeEndOfMonth (GDateTime *pDateTime, GTimeZone *pTimezone)
 {
-    GDateTime *pNextMonth = NULL;
-    GDateTime *pStartOfMonth = NULL;
-    GDateTime *pEndOfMonth = NULL;
-
     g_return_val_if_fail (pDateTime != NULL, NULL);
     g_return_val_if_fail (pTimezone != NULL, NULL);
 
-    pNextMonth = datetime_add_full (pDateTime, 0, 1, 0, 0, 0, 0);
+    GDateTime *pNextMonth = datetimeAddFull (pDateTime, 0, 1, 0, 0, 0, 0);
+    GDateTime *pStartOfMonth = NULL;
+    GDateTime *pEndOfMonth = NULL;
 
     if (pNextMonth != NULL)
-        pStartOfMonth = datetime_start_of_month (pNextMonth, pTimezone);
+    {
+        pStartOfMonth = datetimeStartOfMonth (pNextMonth, pTimezone);
+    }
 
     if (pStartOfMonth != NULL)
-        pEndOfMonth = datetime_add_full (pStartOfMonth, 0, 0, 0, 0, 0, -1);
+    {
+        pEndOfMonth = datetimeAddFull (pStartOfMonth, 0, 0, 0, 0, 0, -1);
+    }
 
     g_clear_pointer (&pStartOfMonth, g_date_time_unref);
     g_clear_pointer (&pNextMonth, g_date_time_unref);
@@ -155,16 +155,7 @@ GDateTime* datetime_end_of_month (GDateTime *pDateTime, GTimeZone *pTimezone)
     return pEndOfMonth;
 }
 
-GDateTime* datetime_add_days (GDateTime *pDateTime, gint nDays)
-{
-    g_return_val_if_fail (pDateTime != NULL, NULL);
-
-    GDateTime *pResult = g_date_time_add_days (pDateTime, nDays);
-
-    return pResult;
-}
-
-GDateTime* datetime_add_full (GDateTime *pDateTime, gint nYears, gint nMonths, gint nDays, gint nHours, gint nMinutes, gdouble fSeconds)
+GDateTime* datetimeAddFull (GDateTime *pDateTime, gint nYears, gint nMonths, gint nDays, gint nHours, gint nMinutes, gdouble fSeconds)
 {
     g_return_val_if_fail (pDateTime != NULL, NULL);
 
@@ -173,7 +164,7 @@ GDateTime* datetime_add_full (GDateTime *pDateTime, gint nYears, gint nMonths, g
     return pResult;
 }
 
-gchar* datetime_format (GDateTime *pDateTime, const gchar *sFormat)
+gchar* datetimeFormat (GDateTime *pDateTime, const gchar *sFormat)
 {
     g_return_val_if_fail (pDateTime != NULL, NULL);
     g_return_val_if_fail (sFormat != NULL, NULL);
@@ -183,14 +174,14 @@ gchar* datetime_format (GDateTime *pDateTime, const gchar *sFormat)
     return sFormatted;
 }
 
-void datetime_get_ymd (GDateTime *pDateTime, gint *pYear, gint *pMonth, gint *pDay)
+void datetimeGetYmd (GDateTime *pDateTime, gint *pYear, gint *pMonth, gint *pDay)
 {
     g_return_if_fail (pDateTime != NULL);
 
     g_date_time_get_ymd (pDateTime, pYear, pMonth, pDay);
 }
 
-gint datetime_get_day_of_month (GDateTime *pDateTime)
+gint datetimeGetDayOfMonth (GDateTime *pDateTime)
 {
     g_return_val_if_fail (pDateTime != NULL, 0);
 
@@ -199,7 +190,7 @@ gint datetime_get_day_of_month (GDateTime *pDateTime)
     return nDay;
 }
 
-gint datetime_get_hour (GDateTime *pDateTime)
+gint datetimeGetHour (GDateTime *pDateTime)
 {
     g_return_val_if_fail (pDateTime != NULL, 0);
 
@@ -208,7 +199,7 @@ gint datetime_get_hour (GDateTime *pDateTime)
     return nHour;
 }
 
-gint datetime_get_minute (GDateTime *pDateTime)
+gint datetimeGetMinute (GDateTime *pDateTime)
 {
     g_return_val_if_fail (pDateTime != NULL, 0);
 
@@ -217,7 +208,7 @@ gint datetime_get_minute (GDateTime *pDateTime)
     return nMinute;
 }
 
-gdouble datetime_get_seconds (GDateTime *pDateTime)
+gdouble datetimeGetSeconds (GDateTime *pDateTime)
 {
     g_return_val_if_fail (pDateTime != NULL, 0);
 
@@ -226,7 +217,7 @@ gdouble datetime_get_seconds (GDateTime *pDateTime)
     return fSeconds;
 }
 
-gint64 datetime_to_unix (GDateTime *pDateTime)
+gint64 datetimeToUnix (GDateTime *pDateTime)
 {
     g_return_val_if_fail (pDateTime != NULL, 0);
 
@@ -235,7 +226,7 @@ gint64 datetime_to_unix (GDateTime *pDateTime)
     return nUnixTime;
 }
 
-gint datetime_compare (GDateTime *pFirst, GDateTime *pSecond)
+gint datetimeCompare (GDateTime *pFirst, GDateTime *pSecond)
 {
     g_return_val_if_fail (pFirst != NULL, 0);
     g_return_val_if_fail (pSecond != NULL, 0);
@@ -245,27 +236,39 @@ gint datetime_compare (GDateTime *pFirst, GDateTime *pSecond)
     return nComparison;
 }
 
-gboolean datetime_is_same_day (GDateTime *pFirst, GDateTime *pSecond)
+gboolean datetimeIsSameDay (GDateTime *pFirst, GDateTime *pSecond)
 {
     if (pFirst == NULL || pSecond == NULL)
+    {
         return FALSE;
+    }
 
-    gboolean bSameDay = g_date_time_get_year (pFirst) == g_date_time_get_year (pSecond)
-        && g_date_time_get_month (pFirst) == g_date_time_get_month (pSecond)
-        && g_date_time_get_day_of_month (pFirst) == g_date_time_get_day_of_month (pSecond);
+    gint nYearFirst = g_date_time_get_year (pFirst);
+    gint nMonthFirst = g_date_time_get_month (pFirst);
+    gint nDayFirst = g_date_time_get_day_of_month (pFirst);
+    gint nYearSecond = g_date_time_get_year (pSecond);
+    gint nMonthSecond = g_date_time_get_month (pSecond);
+    gint nDaySecond = g_date_time_get_day_of_month (pSecond);
+
+    gboolean bSameDay = nYearFirst == nYearSecond && nMonthFirst == nMonthSecond && nDayFirst == nDaySecond;
 
     return bSameDay;
 }
 
-gboolean datetime_is_same_minute (GDateTime *pFirst, GDateTime *pSecond)
+gboolean datetimeIsSameMinute (GDateTime *pFirst, GDateTime *pSecond)
 {
-    gboolean bSameDay = datetime_is_same_day (pFirst, pSecond);
+    gboolean bSameDay = datetimeIsSameDay (pFirst, pSecond);
 
     if (!bSameDay)
+    {
         return FALSE;
+    }
 
-    gboolean bSameMinute = g_date_time_get_hour (pFirst) == g_date_time_get_hour (pSecond)
-        && g_date_time_get_minute (pFirst) == g_date_time_get_minute (pSecond);
+    gint nHourFirst = g_date_time_get_hour (pFirst);
+    gint nMinuteFirst = g_date_time_get_minute (pSecond);
+    gint nHourSecond = g_date_time_get_hour (pFirst);
+    gint nMinuteSecond = g_date_time_get_minute (pSecond);
+    gboolean bSameMinute = nHourFirst == nHourSecond && nMinuteFirst == nMinuteSecond;
 
     return bSameMinute;
 }

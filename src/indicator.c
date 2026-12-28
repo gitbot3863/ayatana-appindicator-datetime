@@ -96,8 +96,8 @@ static DatetimeRangePlanner* indicatorDatetimeCreatePlanner (IndicatorDatetime *
 static void indicatorDatetimeSetCalendarMonthRange (IndicatorDatetime *pSelf, GDateTime *pDate)
 {
     GTimeZone *pTimezone = g_date_time_get_timezone (pDate);
-    GDateTime *pBegin = datetime_start_of_month (pDate, pTimezone);
-    GDateTime *pEnd = datetime_end_of_month (pDate, pTimezone);
+    GDateTime *pBegin = datetimeStartOfMonth (pDate, pTimezone);
+    GDateTime *pEnd = datetimeEndOfMonth (pDate, pTimezone);
 
     datetime_range_planner_set_range (pSelf->pPrivate->pCalendarPlanner, pBegin, pEnd);
 
@@ -108,7 +108,7 @@ static void indicatorDatetimeSetCalendarMonthRange (IndicatorDatetime *pSelf, GD
 static void indicatorDatetimeSetUpcomingRange (IndicatorDatetime *pSelf, GDateTime *pDate)
 {
     GTimeZone *pTimezone = g_date_time_get_timezone (pDate);
-    GDateTime *pBegin = datetime_start_of_day (pDate, pTimezone);
+    GDateTime *pBegin = datetimeStartOfDay (pDate, pTimezone);
     GDateTime *pEnd = g_date_time_add_months (pBegin, 1);
 
     datetime_range_planner_set_range (pSelf->pPrivate->pUpcomingPlanner, pBegin, pEnd);
