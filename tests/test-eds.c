@@ -28,7 +28,7 @@ EdsFixture;
 
 typedef struct
 {
-    DatetimeEdsEngine *pEngine;
+    EdsEngine *pEngine;
     DatetimeTimezone *pTimezone;
 }
 EdsFetchContext;
@@ -272,7 +272,7 @@ static void eds_fetch_appointments (gpointer pUserData, GDateTime *pBegin, GDate
 {
     EdsFetchContext *context = pUserData;
 
-    datetime_eds_engine_get_appointments (context->pEngine,
+    edsEngineGetAppointments (context->pEngine,
                                           pBegin,
                                           pEnd,
                                           context->pTimezone,
@@ -285,7 +285,7 @@ static void eds_fetch_context_free (EdsFetchContext *context)
     if (context == NULL)
         return;
 
-    datetime_eds_engine_shutdown (context->pEngine);
+    edsEngineShutdown (context->pEngine);
     g_clear_object (&context->pEngine);
     g_clear_object (&context->pTimezone);
     g_free (context);
@@ -343,7 +343,7 @@ static void eds_test_run (const gchar *test_name, const gchar *timezone_id, gint
         pTimezone = g_time_zone_new_utc ();
 
     context = g_new0 (EdsFetchContext, 1);
-    context->pEngine = datetime_eds_engine_new ();
+    context->pEngine = edsEngine_new ();
     context->pTimezone = datetime_timezone_new ();
     g_object_set (context->pTimezone, "timezone", timezone_id, NULL);
     pPlanner = datetime_range_planner_new (context->pTimezone,

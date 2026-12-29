@@ -30,7 +30,7 @@ enum
     LAST_SIGNAL
 };
 
-static guint g_nSignals[LAST_SIGNAL] = { 0 };
+static guint m_lSignals[LAST_SIGNAL] = { 0 };
 
 G_DEFINE_TYPE (DatetimeRangePlanner, datetime_range_planner, G_TYPE_OBJECT)
 
@@ -47,7 +47,7 @@ static void datetimeRangePlannerOnAppointmentsReady (GPtrArray *lAppointments, g
             lAppointments = g_ptr_array_new_with_free_func ((GDestroyNotify) appointmentFree);
 
         pPlanner->lAppointments = lAppointments;
-        g_signal_emit (pPlanner, g_nSignals[APPOINTMENTS_CHANGED], 0);
+        g_signal_emit (pPlanner, m_lSignals[APPOINTMENTS_CHANGED], 0);
     }
     else
     {
@@ -124,7 +124,7 @@ static void datetime_range_planner_class_init (DatetimeRangePlannerClass *pClass
     pObjectClass->dispose = datetime_range_planner_dispose;
     pObjectClass->finalize = datetime_range_planner_finalize;
 
-    g_nSignals[APPOINTMENTS_CHANGED] = g_signal_new ("appointments-changed",
+    m_lSignals[APPOINTMENTS_CHANGED] = g_signal_new ("appointments-changed",
                                                       G_TYPE_FROM_CLASS (pClass),
                                                       G_SIGNAL_RUN_LAST,
                                                       0,

@@ -265,8 +265,8 @@ gboolean datetimeIsSameMinute (GDateTime *pFirst, GDateTime *pSecond)
     }
 
     gint nHourFirst = g_date_time_get_hour (pFirst);
-    gint nMinuteFirst = g_date_time_get_minute (pSecond);
-    gint nHourSecond = g_date_time_get_hour (pFirst);
+    gint nMinuteFirst = g_date_time_get_minute (pFirst);
+    gint nHourSecond = g_date_time_get_hour (pSecond);
     gint nMinuteSecond = g_date_time_get_minute (pSecond);
     gboolean bSameMinute = nHourFirst == nHourSecond && nMinuteFirst == nMinuteSecond;
 

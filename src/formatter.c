@@ -41,7 +41,7 @@ enum
     N_SIGNALS
 };
 
-static guint g_nSignals[N_SIGNALS];
+static guint m_lSignals[N_SIGNALS];
 
 G_DEFINE_TYPE_WITH_PRIVATE (DatetimeFormatter, datetimeFormatter, G_TYPE_OBJECT)
 
@@ -226,7 +226,7 @@ static gboolean formatterOnRelativeTimer (gpointer pUserData)
 
     g_object_ref (pFormatter);
     pFormatter->pPrivate->nRelativeTimerId = 0;
-    g_signal_emit (pFormatter, g_nSignals[SIGNAL_RELATIVE_FORMAT_CHANGED], 0);
+    g_signal_emit (pFormatter, m_lSignals[SIGNAL_RELATIVE_FORMAT_CHANGED], 0);
     formatterRestartRelativeTimer (pFormatter);
     g_object_unref (pFormatter);
 
@@ -423,7 +423,7 @@ static void datetimeFormatter_class_init (DatetimeFormatterClass *pClass)
                                                      G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
     g_object_class_install_properties (pObjectClass, N_PROPERTIES, g_pProperties);
 
-    g_nSignals[SIGNAL_RELATIVE_FORMAT_CHANGED] = g_signal_new ("relative-format-changed",
+    m_lSignals[SIGNAL_RELATIVE_FORMAT_CHANGED] = g_signal_new ("relative-format-changed",
                                                               G_TYPE_FROM_CLASS (pClass),
                                                               G_SIGNAL_RUN_LAST,
                                                               0,

@@ -1,32 +1,49 @@
-#ifndef INDICATOR_DATETIME_ENGINE_EDS_H
-#define INDICATOR_DATETIME_ENGINE_EDS_H
+#pragma once
 
+#include <libaccounts-glib.h>
+#include <libaccounts-glib/ag-account.h>
+#include <libedataserver/libedataserver.h>
 #include "appointment.h"
 #include "timezone.h"
 
-#include <gio/gio.h>
-
 G_BEGIN_DECLS
 
-typedef struct _DatetimeEdsEngine DatetimeEdsEngine;
+#define EDS_ENGINE_TYPE (edsEngine_get_type ())
+#define EDS_ENGINE(pObject) (G_TYPE_CHECK_INSTANCE_CAST ((pObject), EDS_ENGINE_TYPE, EdsEngine))
+#define IS_EDS_ENGINE(pObject) (G_TYPE_CHECK_INSTANCE_TYPE ((pObject), EDS_ENGINE_TYPE))
+
+typedef void (*EdsEngineAppointmentsReadyFunc) (GPtrArray *lAppointments, gpointer pUserData);
+
+typedef struct
+{
+    AgManager *pAccountsManager;
+    GCancellable *pCancellable;
+    ESourceRegistry *pSourceRegistry;
+    GHashTable *dSources;
+    GHashTable *dClients;
+    GHashTable *dViews;
+    GHashTable *dMyEmails;
+    guint nRebuildTag;
+    time_t tRebuildDeadline;
+    gboolean bShutdown;
+}
+EdsEnginePrivate;
+
+typedef struct
+{
+    GObject cParent;
+    EdsEnginePrivate *pPrivate;
+} EdsEngine;
+
 typedef struct
 {
     GObjectClass cParent;
 }
-DatetimeEdsEngineClass;
+EdsEngineClass;
 
-/* The completion callback takes ownership of the appointment array. */
-typedef void (*DatetimeEngineAppointmentsReadyFunc) (GPtrArray *lAppointments, gpointer pUserData);
-GType datetime_eds_engine_get_type (void) G_GNUC_CONST;
-#define DATETIME_TYPE_EDS_ENGINE (datetime_eds_engine_get_type ())
-#define DATETIME_EDS_ENGINE(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), DATETIME_TYPE_EDS_ENGINE, DatetimeEdsEngine))
-#define DATETIME_IS_EDS_ENGINE(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), DATETIME_TYPE_EDS_ENGINE))
+GType edsEngine_get_type (void) G_GNUC_CONST;
+EdsEngine* edsEngine_new (void);
+void edsEngineShutdown (EdsEngine *pEngine);
+void edsEngineGetAppointments (EdsEngine *pEngine, GDateTime *pBegin, GDateTime *pEnd, DatetimeTimezone *pTimezoneProvider, EdsEngineAppointmentsReadyFunc pCallback, gpointer pUserData);
 
-DatetimeEdsEngine* datetime_eds_engine_new (void);
-void datetime_eds_engine_shutdown (DatetimeEdsEngine *pEngine);
-/* The engine emits "changed" when its calendar sources or account data change. */
-/* The callback is invoked once and takes ownership of the appointment array. */
-void datetime_eds_engine_get_appointments (DatetimeEdsEngine *pEngine, GDateTime *pBegin, GDateTime *pEnd, DatetimeTimezone *pTimezoneProvider, DatetimeEngineAppointmentsReadyFunc pCallback, gpointer pUserData);
 G_END_DECLS
-
-#endif // INDICATOR_DATETIME_ENGINE_EDS_H

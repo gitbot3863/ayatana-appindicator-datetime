@@ -20,7 +20,7 @@ struct _IndicatorDatetimePrivate
     DatetimeTimezone *pTimezone;
     Clock *pClock;
     DatetimeLocations *pLocations;
-    DatetimeEdsEngine *pEngine;
+    EdsEngine *pEngine;
     DatetimeRangePlanner *pCalendarPlanner;
     DatetimeRangePlanner *pUpcomingPlanner;
     GDateTime *pCalendarMonth;
@@ -32,7 +32,7 @@ struct _IndicatorDatetimePrivate
 
 typedef struct
 {
-    DatetimeEdsEngine *pEngine;
+    EdsEngine *pEngine;
     DatetimeTimezone *pTimezone;
 }
 EngineContext;
@@ -59,7 +59,7 @@ static void engineContextFetchAppointments (gpointer pUserData, GDateTime *pBegi
         return;
     }
 
-    datetime_eds_engine_get_appointments (pContext->pEngine,
+    edsEngineGetAppointments (pContext->pEngine,
                                           pBegin,
                                           pEnd,
                                           pContext->pTimezone,
@@ -67,7 +67,7 @@ static void engineContextFetchAppointments (gpointer pUserData, GDateTime *pBegi
                                           pCallbackData);
 }
 
-static void indicatorDatetimeOnEngineChanged (DatetimeEdsEngine *pEngine G_GNUC_UNUSED, gpointer pUserData)
+static void indicatorDatetimeOnEngineChanged (EdsEngine *pEngine G_GNUC_UNUSED, gpointer pUserData)
 {
     datetime_range_planner_schedule_rebuild (DATETIME_RANGE_PLANNER (pUserData));
 }
@@ -294,7 +294,7 @@ static void onDispose (GObject *pObject)
     g_clear_object (&pSelf->pPrivate->pCalendarPlanner);
 
     if (pSelf->pPrivate->pEngine != NULL)
-        datetime_eds_engine_shutdown (pSelf->pPrivate->pEngine);
+        edsEngineShutdown (pSelf->pPrivate->pEngine);
 
     g_clear_object (&pSelf->pPrivate->pEngine);
     g_clear_pointer (&pSelf->pPrivate->pCalendarMonth, g_date_time_unref);
@@ -348,7 +348,7 @@ IndicatorDatetime* indicator_datetime_new (void)
     pSelf->pPrivate->pCalendarMonth = g_date_time_ref (pNow);
 
     if (!pSelf->pPrivate->bGreeter)
-        pSelf->pPrivate->pEngine = datetime_eds_engine_new ();
+        pSelf->pPrivate->pEngine = edsEngine_new ();
 
     pSelf->pPrivate->pCalendarPlanner = indicatorDatetimeCreatePlanner (pSelf);
     pSelf->pPrivate->pUpcomingPlanner = indicatorDatetimeCreatePlanner (pSelf);
