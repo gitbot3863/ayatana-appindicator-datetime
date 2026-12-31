@@ -37,6 +37,6 @@ ClockClass;
 
 GType clock_get_type (void) G_GNUC_CONST;
 Clock* clock_new (DatetimeTimezone *pTimezone);
-GDateTime* clockGetLocaltime (Clock *pClock);
+GDateTime* clockGetLocaltime (Clock *self);
 
 G_END_DECLS

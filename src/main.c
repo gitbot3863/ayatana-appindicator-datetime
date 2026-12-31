@@ -45,7 +45,7 @@ int main (int argc G_GNUC_UNUSED, char **argv G_GNUC_UNUSED)
     setlocale (LC_ALL, "");
     bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
     textdomain (GETTEXT_PACKAGE);
-    IndicatorDatetime *pIndicator = indicator_datetime_new ();
+    IndicatorDatetime *pIndicator = indicatorDatetime_new ();
     GMainLoop *pLoop = g_main_loop_new (NULL, FALSE);
     g_unix_signal_add (SIGINT, onQuit, pLoop);
     g_unix_signal_add (SIGTERM, onQuit, pLoop);

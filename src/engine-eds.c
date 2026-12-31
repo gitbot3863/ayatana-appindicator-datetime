@@ -1,11 +1,6 @@
 #include <libecal/libecal.h>
-#include <libical/ical.h>
-#include <libical/icaltime.h>
-#include <string.h>
-#include <time.h>
 #include "engine-eds.h"
 #include "date-time.h"
-#include "utils.h"
 
 G_DEFINE_TYPE_WITH_PRIVATE (EdsEngine, edsEngine, G_TYPE_OBJECT)
 

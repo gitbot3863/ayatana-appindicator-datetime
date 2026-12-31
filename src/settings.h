@@ -37,7 +37,7 @@ SettingsClass;
 GType settings_get_type (void) G_GNUC_CONST;
 #define SETTINGS_TYPE (settings_get_type ())
 #define SETTINGS(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), SETTINGS_TYPE, Settings))
-#define SETTINGS_IS(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), SETTINGS_TYPE))
+#define IS_SETTINGS(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), SETTINGS_TYPE))
 
 Settings* settings_new (void);
 Settings* settings_new_live (void);

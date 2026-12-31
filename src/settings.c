@@ -34,7 +34,7 @@ enum
     N_PROPERTIES
 };
 
-static GParamSpec *g_pProperties[N_PROPERTIES];
+static GParamSpec *m_lProperties[N_PROPERTIES];
 
 G_DEFINE_TYPE (Settings, settings, G_TYPE_OBJECT)
 
@@ -190,49 +190,49 @@ static void settings_class_init (SettingsClass *pClass)
     pObjectClass->set_property = settings_set_property;
     pObjectClass->finalize = settings_finalize;
 
-    g_pProperties[PROP_TIME_FORMAT] = g_param_spec_enum (SETTINGS_TIME_FORMAT_S,
+    m_lProperties[PROP_TIME_FORMAT] = g_param_spec_enum (SETTINGS_TIME_FORMAT_S,
                                                        "Time format",
                                                        "The preferred time format",
                                                        TIME_TYPE_FORMAT_MODE,
                                                        TIME_FORMAT_MODE_LOCALE_DEFAULT,
                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_CUSTOM_TIME_FORMAT] = g_param_spec_string (SETTINGS_CUSTOM_TIME_FORMAT_S,
+    m_lProperties[PROP_CUSTOM_TIME_FORMAT] = g_param_spec_string (SETTINGS_CUSTOM_TIME_FORMAT_S,
                                                                  "Custom time format",
                                                                  "The custom strftime format",
                                                                  "",
                                                                  G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_SHOW_SECONDS] = g_param_spec_boolean (SETTINGS_SHOW_SECONDS_S,
+    m_lProperties[PROP_SHOW_SECONDS] = g_param_spec_boolean (SETTINGS_SHOW_SECONDS_S,
                                                             "Show seconds",
                                                             "Whether seconds are shown",
                                                             FALSE,
                                                             G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_SHOW_DAY] = g_param_spec_boolean (SETTINGS_SHOW_DAY_S,
+    m_lProperties[PROP_SHOW_DAY] = g_param_spec_boolean (SETTINGS_SHOW_DAY_S,
                                                        "Show day",
                                                        "Whether the day of the week is shown",
                                                        FALSE,
                                                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_SHOW_DATE] = g_param_spec_boolean (SETTINGS_SHOW_DATE_S,
+    m_lProperties[PROP_SHOW_DATE] = g_param_spec_boolean (SETTINGS_SHOW_DATE_S,
                                                         "Show date",
                                                         "Whether the date is shown",
                                                         FALSE,
                                                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_SHOW_YEAR] = g_param_spec_boolean (SETTINGS_SHOW_YEAR_S,
+    m_lProperties[PROP_SHOW_YEAR] = g_param_spec_boolean (SETTINGS_SHOW_YEAR_S,
                                                         "Show year",
                                                         "Whether the year is shown",
                                                         FALSE,
                                                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_SHOW_WEEK_NUMBERS] = g_param_spec_boolean (SETTINGS_SHOW_WEEK_NUMBERS_S,
+    m_lProperties[PROP_SHOW_WEEK_NUMBERS] = g_param_spec_boolean (SETTINGS_SHOW_WEEK_NUMBERS_S,
                                                                 "Show week numbers",
                                                                 "Whether calendar week numbers are shown",
                                                                 FALSE,
                                                                 G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-    g_pProperties[PROP_LOCATIONS] = g_param_spec_boxed (SETTINGS_LOCATIONS_S,
+    m_lProperties[PROP_LOCATIONS] = g_param_spec_boxed (SETTINGS_LOCATIONS_S,
                                                       "Locations",
                                                       "The configured locations",
                                                       G_TYPE_STRV,
                                                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
-    g_object_class_install_properties (pObjectClass, N_PROPERTIES, g_pProperties);
+    g_object_class_install_properties (pObjectClass, N_PROPERTIES, m_lProperties);
 }
 
 static void settings_init (Settings *pSettings)

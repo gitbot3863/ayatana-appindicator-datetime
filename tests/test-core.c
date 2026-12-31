@@ -54,7 +54,7 @@ static GPtrArray* test_appointment_array_new (void)
 
 static GPtrArray* test_location_array_new (void)
 {
-    return g_ptr_array_new_with_free_func ((GDestroyNotify) datetime_location_free);
+    return g_ptr_array_new_with_free_func ((GDestroyNotify) locationFree);
 }
 
 static GPtrArray* test_appointment_array_copy (const GPtrArray *pSource)
@@ -72,7 +72,7 @@ static GPtrArray* test_location_array_copy (const GPtrArray *pSource)
     GPtrArray *copy = test_location_array_new ();
 
     for (guint index = 0; pSource != NULL && index < pSource->len; index++)
-        g_ptr_array_add (copy, datetime_location_copy (g_ptr_array_index ((GPtrArray *) pSource, index)));
+        g_ptr_array_add (copy, locationCopy (g_ptr_array_index ((GPtrArray *) pSource, index)));
 
     return copy;
 }
@@ -215,12 +215,12 @@ static Actions* test_actions_new (TestModel *model)
     return actions_new (model->pSettings, &pCallbacks, model, NULL);
 }
 
-static DatetimeFormatter* test_formatter_new (TestModel *model)
+static Formatter* test_formatter_new (TestModel *model)
 {
-    return datetime_formatter_new_with_callback (model->pSettings, test_formatter_get_now, model);
+    return formatterNewWithCallback (model->pSettings, test_formatter_get_now, model);
 }
 
-static DatetimeMenu* test_menu_new (TestModel *model, DatetimeFormatter *pFormatter, gboolean bGreeter)
+static DatetimeMenu* test_menu_new (TestModel *model, Formatter *pFormatter, gboolean bGreeter)
 {
     DatetimeMenuCallbacks cCallbacks = { 0 };
 
@@ -703,7 +703,7 @@ static void test_locations_on_items_changed (GObject *pObject G_GNUC_UNUSED, GPa
 static void test_locations_native (void)
 {
     Settings *pSettings = settings_new ();
-    DatetimeLocations *pLocations = datetime_settings_locations_new (pSettings);
+    Locations *pLocations = locationsSettingsNew (pSettings);
     GPtrArray *pItems = NULL;
     guint nChanges = 0;
     const gchar * const lConfigured[] =
@@ -725,7 +725,7 @@ static void test_locations_native (void)
         NULL
     };
 
-    pItems = datetime_locations_get_items (pLocations);
+    pItems = locationsGetItems (pLocations);
     g_assert_cmpuint (pItems->len, ==, 0);
     g_ptr_array_unref (pItems);
 
@@ -733,30 +733,30 @@ static void test_locations_native (void)
     g_object_set (pSettings, SETTINGS_LOCATIONS_S, (gchar **) lConfigured, NULL);
     g_assert_cmpuint (nChanges, ==, 1);
 
-    pItems = datetime_locations_get_items (pLocations);
+    pItems = locationsGetItems (pLocations);
     g_assert_cmpuint (pItems->len, ==, 4);
-    g_assert_cmpstr (datetime_location_get_timezone (g_ptr_array_index (pItems, 0)), ==, "America/Los_Angeles");
-    g_assert_cmpstr (datetime_location_get_name (g_ptr_array_index (pItems, 0)), ==, "Los Angeles");
-    g_assert_cmpstr (datetime_location_get_timezone (g_ptr_array_index (pItems, 1)), ==, "America/Chicago");
-    g_assert_cmpstr (datetime_location_get_name (g_ptr_array_index (pItems, 1)), ==, "Chicago");
-    g_assert_cmpstr (datetime_location_get_name (g_ptr_array_index (pItems, 2)), ==, "London");
-    g_assert_cmpstr (datetime_location_get_name (g_ptr_array_index (pItems, 3)), ==, "Berlin");
+    g_assert_cmpstr (locationGetTimezone (g_ptr_array_index (pItems, 0)), ==, "America/Los_Angeles");
+    g_assert_cmpstr (locationGetName (g_ptr_array_index (pItems, 0)), ==, "Los Angeles");
+    g_assert_cmpstr (locationGetTimezone (g_ptr_array_index (pItems, 1)), ==, "America/Chicago");
+    g_assert_cmpstr (locationGetName (g_ptr_array_index (pItems, 1)), ==, "Chicago");
+    g_assert_cmpstr (locationGetName (g_ptr_array_index (pItems, 2)), ==, "London");
+    g_assert_cmpstr (locationGetName (g_ptr_array_index (pItems, 3)), ==, "Berlin");
     g_ptr_array_unref (pItems);
 
     g_object_set (pSettings, SETTINGS_LOCATIONS_S, (gchar **) lChanged, NULL);
     g_assert_cmpuint (nChanges, ==, 2);
 
-    pItems = datetime_locations_get_items (pLocations);
+    pItems = locationsGetItems (pLocations);
     g_assert_cmpuint (pItems->len, ==, 2);
-    g_assert_cmpstr (datetime_location_get_name (g_ptr_array_index (pItems, 0)), ==, "Denver");
-    g_assert_cmpstr (datetime_location_get_name (g_ptr_array_index (pItems, 1)), ==, "London");
+    g_assert_cmpstr (locationGetName (g_ptr_array_index (pItems, 0)), ==, "Denver");
+    g_assert_cmpstr (locationGetName (g_ptr_array_index (pItems, 1)), ==, "London");
     g_ptr_array_unref (pItems);
 
     const gchar * const lEmpty[] = { NULL };
     g_object_set (pSettings, SETTINGS_LOCATIONS_S, (gchar **) lEmpty, NULL);
     g_assert_cmpuint (nChanges, ==, 3);
 
-    pItems = datetime_locations_get_items (pLocations);
+    pItems = locationsGetItems (pLocations);
     g_assert_cmpuint (pItems->len, ==, 0);
     g_ptr_array_unref (pItems);
 
@@ -764,13 +764,13 @@ static void test_locations_native (void)
     g_object_unref (pSettings);
 }
 
-static void test_formatter_assert_relative (DatetimeFormatter *pFormatter, TestModel *model, GDateTime *pNow, GDateTime *then_begin, GDateTime *then_end, const gchar *expected)
+static void test_formatter_assert_relative (Formatter *pFormatter, TestModel *model, GDateTime *pNow, GDateTime *then_begin, GDateTime *then_end, const gchar *expected)
 {
     gchar *sFormat = NULL;
 
     g_clear_pointer (&model->pNow, g_date_time_unref);
     model->pNow = g_date_time_ref (pNow);
-    sFormat = datetime_formatter_get_relative_format (pFormatter, then_begin, then_end);
+    sFormat = formatterGetRelativeFormat (pFormatter, then_begin, then_end);
     g_assert_cmpstr (sFormat, ==, expected);
     g_free (sFormat);
 }
@@ -778,7 +778,7 @@ static void test_formatter_assert_relative (DatetimeFormatter *pFormatter, TestM
 static void test_formatter_run_relative_cases (gboolean twelve_hour)
 {
     TestModel *pModel = test_model_new ();
-    DatetimeFormatter *pFormatter = test_formatter_new (pModel);
+    Formatter *pFormatter = test_formatter_new (pModel);
     GTimeZone *pTimezone = g_time_zone_new_utc ();
     GDateTime *pNow = g_date_time_new (pTimezone, 2020, 10, 31, 18, 30, 59);
     GDateTime *lThen[6] = { NULL };
@@ -816,7 +816,7 @@ static void test_formatter_run_relative_cases (gboolean twelve_hour)
 static void test_formatter_run_event_cases (gboolean twelve_hour G_GNUC_UNUSED)
 {
     TestModel *pModel = test_model_new ();
-    DatetimeFormatter *pFormatter = test_formatter_new (pModel);
+    Formatter *pFormatter = test_formatter_new (pModel);
     GTimeZone *pTimezone = g_time_zone_new_utc ();
     GDateTime *pNow = g_date_time_new (pTimezone, 2013, 1, 1, 13, 0, 0);
     GDateTime *pTomorrow = g_date_time_add_days (pNow, 1);
@@ -835,7 +835,7 @@ static void test_formatter_run_event_cases (gboolean twelve_hour G_GNUC_UNUSED)
 static void test_formatter_header_format (void)
 {
     TestModel *pModel = test_model_new ();
-    DatetimeFormatter *pFormatter = test_formatter_new (pModel);
+    Formatter *pFormatter = test_formatter_new (pModel);
     gchar *sFormat = NULL;
 
     g_object_get (pModel->pSettings, SETTINGS_CUSTOM_TIME_FORMAT_S, &sFormat, NULL);
@@ -1070,11 +1070,11 @@ static void test_menu_assert_locations (GMenuModel *section, const GPtrArray *pL
 
     for (guint index = 0; index < pLocations->len; index++)
     {
-        DatetimeLocation *pLocation = g_ptr_array_index ((GPtrArray *) pLocations, index);
+        Location *pLocation = g_ptr_array_index ((GPtrArray *) pLocations, index);
         gchar *pValue = NULL;
 
         g_assert_true (g_menu_model_get_item_attribute (section, index, G_MENU_ATTRIBUTE_LABEL, "s", &pValue));
-        g_assert_cmpstr (pValue, ==, datetime_location_get_name (pLocation));
+        g_assert_cmpstr (pValue, ==, locationGetName (pLocation));
         g_free (pValue);
         pValue = NULL;
 
@@ -1084,7 +1084,7 @@ static void test_menu_assert_locations (GMenuModel *section, const GPtrArray *pL
 
         GVariant *pTarget = g_menu_model_get_item_attribute_value (section, index, G_MENU_ATTRIBUTE_TARGET, G_VARIANT_TYPE_STRING);
         g_assert_nonnull (pTarget);
-        g_assert_cmpstr (g_variant_get_string (pTarget, NULL), ==, datetime_location_get_timezone (pLocation));
+        g_assert_cmpstr (g_variant_get_string (pTarget, NULL), ==, locationGetTimezone (pLocation));
         g_variant_unref (pTarget);
 
         g_assert_true (g_menu_model_get_item_attribute (section, index, "x-ayatana-type", "s", &pValue));
@@ -1093,7 +1093,7 @@ static void test_menu_assert_locations (GMenuModel *section, const GPtrArray *pL
         pValue = NULL;
 
         g_assert_true (g_menu_model_get_item_attribute (section, index, "x-ayatana-timezone", "s", &pValue));
-        g_assert_cmpstr (pValue, ==, datetime_location_get_timezone (pLocation));
+        g_assert_cmpstr (pValue, ==, locationGetTimezone (pLocation));
         g_free (pValue);
         pValue = NULL;
 
@@ -1107,7 +1107,7 @@ static void test_menu_assert_locations (GMenuModel *section, const GPtrArray *pL
 static void test_menu_models_native (void)
 {
     TestModel *pModel = test_model_new ();
-    DatetimeFormatter *pFormatter = test_formatter_new (pModel);
+    Formatter *pFormatter = test_formatter_new (pModel);
     GDateTime *pAppointmentDay = g_date_time_add_days (pModel->pNow, 2);
     GDateTime *pAppointmentBegin = g_date_time_add_hours (pAppointmentDay, 9);
     GDateTime *pAppointmentEnd = g_date_time_add_hours (pAppointmentBegin, 1);
@@ -1118,8 +1118,8 @@ static void test_menu_models_native (void)
     g_ptr_array_add (pModel->upcoming_appointments,
                      test_appointment_new ("menu-second", NULL, "Second appointment",
                                            pAppointmentBegin, pAppointmentEnd));
-    g_ptr_array_add (pModel->pLocations, datetime_location_new ("America/Chicago", "Dallas"));
-    g_ptr_array_add (pModel->pLocations, datetime_location_new ("America/Phoenix", "Phoenix"));
+    g_ptr_array_add (pModel->pLocations, locationNew ("America/Chicago", "Dallas"));
+    g_ptr_array_add (pModel->pLocations, locationNew ("America/Phoenix", "Phoenix"));
 
     for (guint nGreeterMode = 0; nGreeterMode < 2; nGreeterMode++)
     {
@@ -1206,8 +1206,8 @@ static void test_menu_models_native (void)
             g_assert_nonnull (pSection);
             g_object_unref (pSection);
 
-            g_ptr_array_add (pModel->pLocations, datetime_location_new ("America/Chicago", "Dallas"));
-            g_ptr_array_add (pModel->pLocations, datetime_location_new ("America/Phoenix", "Phoenix"));
+            g_ptr_array_add (pModel->pLocations, locationNew ("America/Chicago", "Dallas"));
+            g_ptr_array_add (pModel->pLocations, locationNew ("America/Phoenix", "Phoenix"));
             datetime_menu_update_locations (pMenu);
             g_assert_cmpint (g_menu_model_get_n_items (pMenuModel), ==, DATETIME_MENU_SECTION_COUNT);
             pSection = g_menu_model_get_item_link (pMenuModel, DATETIME_MENU_SECTION_LOCATIONS, G_MENU_LINK_SECTION);

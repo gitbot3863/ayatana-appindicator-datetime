@@ -43,7 +43,7 @@ EdsEngineClass;
 
 GType edsEngine_get_type (void) G_GNUC_CONST;
 EdsEngine* edsEngine_new (void);
-void edsEngineShutdown (EdsEngine *pEngine);
-void edsEngineGetAppointments (EdsEngine *pEngine, GDateTime *pBegin, GDateTime *pEnd, DatetimeTimezone *pTimezoneProvider, EdsEngineAppointmentsReadyFunc pCallback, gpointer pUserData);
+void edsEngineShutdown (EdsEngine *self);
+void edsEngineGetAppointments (EdsEngine *self, GDateTime *pBegin, GDateTime *pEnd, DatetimeTimezone *pTimezoneProvider, EdsEngineAppointmentsReadyFunc pCallback, gpointer pUserData);
 
 G_END_DECLS

@@ -26,7 +26,7 @@ typedef struct
 {
     /* Date/time callbacks return owned references. Appointment and location
        callbacks return owned arrays whose elements use the corresponding free
-       functions appointmentFree() and datetime_location_free(). */
+       functions appointmentFree() and locationFree(). */
     GDateTime *(*get_now) (gpointer pUserData);
     GDateTime *(*getCalendarMonth) (gpointer pUserData);
     GPtrArray *(*getUpcomingAppointments) (gpointer pUserData);
@@ -48,7 +48,7 @@ GType datetimeMenu_get_type (void) G_GNUC_CONST;
 
 /* callback_data must remain valid until the menu is finalized; its destroy
    callback is optional. */
-DatetimeMenu* datetime_menu_new (gboolean bGreeter, DatetimeFormatter *pFormatter, const DatetimeMenuCallbacks *pCallbacks, gpointer pCallbackData, GDestroyNotify pCallbackDataDestroy);
+DatetimeMenu* datetime_menu_new (gboolean bGreeter, Formatter *pFormatter, const DatetimeMenuCallbacks *pCallbacks, gpointer pCallbackData, GDestroyNotify pCallbackDataDestroy);
 /* Returns a borrowed reference to the menu model. */
 GMenuModel* datetime_menu_get_model (DatetimeMenu *pMenu);
 void datetime_menu_update_clock_date (DatetimeMenu *pMenu);

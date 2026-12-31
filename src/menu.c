@@ -12,7 +12,7 @@ typedef struct
     GMenu *pMenu;
     GVariant *pSerializedCalendarIcon;
     GSettings *pCommonSettings;
-    DatetimeFormatter *pFormatter;
+    Formatter *pFormatter;
     DatetimeMenuCallbacks cCallbacks;
     gpointer pCallbackData;
     GDestroyNotify pCallbackDataDestroy;
@@ -199,7 +199,7 @@ static void datetimeMenuAddAppointments (DatetimeMenu *pMenu, GMenu *pSectionMen
 
         g_hash_table_add (dAdded, (gpointer) sUid);
 
-        gchar *sFormat = datetime_formatter_get_relative_format (pPrivate->pFormatter,
+        gchar *sFormat = formatterGetRelativeFormat (pPrivate->pFormatter,
                                                                    pAppointment->pBegin,
                                                                    pAppointment->pEnd);
         gint64 nUnixTime = g_date_time_to_unix (pAppointment->pBegin);
@@ -266,9 +266,9 @@ static GMenuModel* datetimeMenuCreateLocationsSection (DatetimeMenu *pMenu)
 
         for (guint nIndex = 0; lLocations != NULL && nIndex < lLocations->len; nIndex++)
         {
-            const DatetimeLocation *pLocation = g_ptr_array_index (lLocations, nIndex);
-            const gchar *sTimezone = datetime_location_get_timezone (pLocation);
-            const gchar *sName = datetime_location_get_name (pLocation);
+            const Location *pLocation = g_ptr_array_index (lLocations, nIndex);
+            const gchar *sTimezone = locationGetTimezone (pLocation);
+            const gchar *sName = locationGetName (pLocation);
             GTimeZone *pTimezone = g_time_zone_new_identifier (sTimezone);
 
             if (pTimezone == NULL)
@@ -276,7 +276,7 @@ static GMenuModel* datetimeMenuCreateLocationsSection (DatetimeMenu *pMenu)
 
             GDateTime *pZoneNow = pNow != NULL ? g_date_time_to_timezone (pNow, pTimezone) : NULL;
             gchar *sFormat = pZoneNow != NULL
-                ? datetime_formatter_get_relative_format (pPrivate->pFormatter, pZoneNow, NULL)
+                ? formatterGetRelativeFormat (pPrivate->pFormatter, pZoneNow, NULL)
                 : g_strdup ("");
             GMenuItem *pItem = g_menu_item_new (sName, NULL);
 
@@ -488,7 +488,7 @@ static void datetimeMenuOnFormatterHeaderFormatChanged (GObject *pObject G_GNUC_
     datetime_menu_update_locations (DATETIME_MENU (pUserData));
 }
 
-static void datetimeMenuOnFormatterRelativeFormatChanged (DatetimeFormatter *pFormatter G_GNUC_UNUSED, gpointer pUserData)
+static void datetimeMenuOnFormatterRelativeFormatChanged (Formatter *pFormatter G_GNUC_UNUSED, gpointer pUserData)
 {
     DatetimeMenu *pMenu = DATETIME_MENU (pUserData);
     datetimeMenuUpdateSection (pMenu, DATETIME_MENU_SECTION_APPOINTMENTS);
@@ -554,9 +554,9 @@ static void datetimeMenu_init (DatetimeMenu *pMenu)
     pPrivate->lUpcoming = g_ptr_array_new_with_free_func ((GDestroyNotify) appointmentFree);
 }
 
-DatetimeMenu* datetime_menu_new (gboolean bGreeter, DatetimeFormatter *pFormatter, const DatetimeMenuCallbacks *pCallbacks, gpointer pCallbackData, GDestroyNotify pCallbackDataDestroy)
+DatetimeMenu* datetime_menu_new (gboolean bGreeter, Formatter *pFormatter, const DatetimeMenuCallbacks *pCallbacks, gpointer pCallbackData, GDestroyNotify pCallbackDataDestroy)
 {
-    g_return_val_if_fail (DATETIME_IS_FORMATTER (pFormatter), NULL);
+    g_return_val_if_fail (IS_FORMATTER (pFormatter), NULL);
     g_return_val_if_fail (pCallbacks != NULL, NULL);
     g_return_val_if_fail (pCallbacks->get_now != NULL, NULL);
     g_return_val_if_fail (pCallbacks->getCalendarMonth != NULL, NULL);
